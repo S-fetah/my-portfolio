@@ -192,23 +192,23 @@ async function writeRoute(route, html) {
 }
 
 function generateCaseStudyNoscript(project) {
-  return `        <div style="max-width: 760px; margin: 3rem auto; padding: 0 1.5rem; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #191D1B;">
+  return `        <div style="max-width: 760px; margin: 3rem auto; padding: 0 1.5rem; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #0D1117;">
           <header style="margin-bottom: 2rem;">
-            <p style="font-family: monospace; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #A65F43; font-weight: 600; margin-bottom: 0.5rem;"><a href="/" style="color: #A65F43; text-decoration: none;">&larr; Back to Abdelfetah Safiddine Portfolio</a></p>
+            <p style="font-family: monospace; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #0969DA; font-weight: 600; margin-bottom: 0.5rem;"><a href="/" style="color: #0969DA; text-decoration: none;">&larr; Back to Abdelfetah Safiddine Portfolio</a></p>
             <h1 style="font-size: 2.5rem; line-height: 1.15; margin: 0.5rem 0 0.5rem 0; font-weight: 700;">${escapeHtml(project.title)} — ${escapeHtml(project.subtitle)}</h1>
-            <p style="font-family: monospace; font-size: 0.9rem; color: #626B66;">${escapeHtml(project.category)} · ${escapeHtml(project.period)} · ${escapeHtml(project.role)}</p>
-            <p style="font-size: 1.15rem; color: #191D1B; margin: 1rem 0;">${escapeHtml(project.description)}</p>
+            <p style="font-family: monospace; font-size: 0.9rem; color: #484F58;">${escapeHtml(project.category)} · ${escapeHtml(project.period)} · ${escapeHtml(project.role)}</p>
+            <p style="font-size: 1.15rem; color: #0D1117; margin: 1rem 0;">${escapeHtml(project.description)}</p>
           </header>
 
           <section style="margin-bottom: 2rem;">
-            <h2 style="font-size: 1.4rem; border-bottom: 1px solid #E3E6E0; padding-bottom: 0.4rem;">Key Outcomes</h2>
+            <h2 style="font-size: 1.4rem; border-bottom: 1px solid #D0D7DE; padding-bottom: 0.4rem;">Key Outcomes</h2>
             <ul style="padding-left: 1.25rem;">
               ${project.outcomes.map((item) => `<li>${escapeHtml(item)}</li>`).join("\n              ")}
             </ul>
           </section>
 
           <section style="margin-bottom: 2rem;">
-            <h2 style="font-size: 1.4rem; border-bottom: 1px solid #E3E6E0; padding-bottom: 0.4rem;">Tech Stack</h2>
+            <h2 style="font-size: 1.4rem; border-bottom: 1px solid #D0D7DE; padding-bottom: 0.4rem;">Tech Stack</h2>
             <p>${escapeHtml(project.stack.join(" · "))}</p>
           </section>
 
@@ -227,8 +227,8 @@ function generateCaseStudyNoscript(project) {
             )
             .join("\n")}
 
-          <footer style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #E3E6E0;">
-            <p><a href="/" style="color: #A65F43; font-weight: 600;">&larr; Return to Abdelfetah Safiddine Official Portfolio</a></p>
+          <footer style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #D0D7DE;">
+            <p><a href="/" style="color: #0969DA; font-weight: 600;">&larr; Return to Abdelfetah Safiddine Official Portfolio</a></p>
           </footer>
         </div>`;
 }
@@ -279,7 +279,7 @@ async function main() {
     },
     noscript: `        <div style="max-width: 600px; margin: 4rem auto; padding: 0 1.5rem; font-family: system-ui, sans-serif;">
           <h1>Page Not Found</h1>
-          <p>The requested page does not exist. Please return to the <a href="/" style="color: #A65F43;">Abdelfetah Safiddine homepage</a>.</p>
+          <p>The requested page does not exist. Please return to the <a href="/" style="color: #0969DA;">Abdelfetah Safiddine homepage</a>.</p>
         </div>`,
   });
   await writeFile(path.join(DIST, "404.html"), notFoundHtml, "utf8");

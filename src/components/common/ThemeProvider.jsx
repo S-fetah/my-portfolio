@@ -3,8 +3,8 @@ import PropTypes from "prop-types";
 import { ThemeContext } from "./ThemeContext";
 
 const THEME_COLORS = {
-  light: "#F7F7F4",
-  dark: "#111513",
+  light: "#F6F8FA",
+  dark: "#0D1117",
 };
 
 function getInitialTheme() {
