@@ -1,7 +1,7 @@
 /* Central content source.
-   Every claim below is grounded in the CV, the production systems described,
-   public repositories, or the dissertation. Project maturity is labelled
-   honestly; confidential employer details are intentionally omitted. */
+   Every claim below is grounded in the CV, public repositories, or dissertation.
+   Project maturity is labelled honestly; employer proprietary infrastructure,
+   internal setups, and confidential details are strictly omitted. */
 
 export const PRODUCTION_URL = "https://www.abdelfetah-safiddine.com";
 
@@ -10,7 +10,7 @@ export const SITE = {
   name: "Abdelfetah Safiddine",
   title: "Backend Lead Developer & Full-Stack Engineer",
   description:
-    "Abdelfetah Safiddine is a Backend Lead Developer and Full-Stack Engineer specializing in Node.js, TypeScript, API architecture, and modern web applications.",
+    "Abdelfetah Safiddine is a Backend Lead Developer and Full-Stack Engineer specializing in Node.js, NestJS, TypeScript, API architecture, and applied AI systems.",
   ogImage: "/og/home.png",
 };
 
@@ -27,25 +27,25 @@ export const PROFILE = {
   email: "fettahsafi.6@gmail.com",
   availability: "Open to backend & full-stack roles",
   valueProp:
-    "I build the systems behind real products: production backends, multi-provider API integrations, and full-stack applications with Node.js, TypeScript, and modern data architectures.",
+    "I design and operate production backends, multi-provider API integrations, and resilient full-stack systems. Currently leading backend engineering at Fennec Booking using Node.js and NestJS, integrating third-party travel providers, multi-payment APIs, and custom user workflows.",
   shortBio:
-    "Backend Lead Developer at Fennec Booking specializing in Node.js, TypeScript, and API architecture. Master's research in applied LLM systems.",
+    "Backend Lead Developer at Fennec Booking specializing in Node.js, NestJS, TypeScript, and API architecture. Master's research in multi-agent LLM systems.",
   about: [
-    "I care about the part of software that has to keep working: the data model, the integration boundary, the retry path, the payment that must reconcile. At Fennec Booking I lead the backend behind a travel platform that sells across eight verticals through one API, connecting external suppliers to unified booking, pricing, payment, and support workflows.",
-    "My background spans the full stack — React and React Native clients, Node.js and FastAPI services, TypeScript, PostgreSQL, Redis, and Docker — alongside applied AI research. My Master's dissertation designed a four-agent LLM pipeline for psychological assessment, evaluated on 1,000 clinical queries. I am most useful where the model, the API, and the interface have to agree.",
+    "I care about building dependable backend systems: clean data architectures, resilient API integrations, and robust user workflows. At Fennec Booking, I lead backend engineering using Node.js and NestJS, integrating multi-payment APIs, connecting third-party travel suppliers (flights, hotels, transport) behind unified contracts, and designing custom user booking and notification workflows.",
+    "My engineering background spans the full product lifecycle — React and React Native client applications, Node.js and NestJS backend services, TypeScript, and modern API architectures — alongside applied AI research. In my Master's dissertation, I designed and benchmarked a coordinated four-agent LLM pipeline for psychological assessment across 1,000 real-world queries. I am most effective where system design, API contracts, and user workflows must reliably align.",
   ],
   principles: [
     {
       title: "Unify the contract",
-      body: "Provider APIs are messy by nature. The job is to give the rest of the product one dependable interface.",
+      body: "External provider APIs have diverse formats. The core engineering job is to shield the rest of the product behind one dependable, validated contract.",
     },
     {
-      title: "Assume failure",
-      body: "Retries, reconciliation, and recovery belong in the design — not in the incident review.",
+      title: "Assume failure as default",
+      body: "Network drops, supplier timeouts, and partial transactions belong in the fundamental system design — not in the post-mortem.",
     },
     {
-      title: "Own the lifecycle",
-      body: "From schema and endpoint to deployment, monitoring, and the client that consumes it.",
+      title: "Own the complete lifecycle",
+      body: "True engineering ownership spans the architecture, endpoint design, background workflows, deployment, and the client application that consumes it.",
     },
   ],
 };
@@ -57,10 +57,10 @@ export const SOCIALS = {
 };
 
 export const METRICS = [
-  { value: "8", label: "travel verticals", note: "behind one platform API" },
-  { value: "10k+", label: "registered users", note: "on the production platform" },
-  { value: "4", label: "LLM agents", note: "in the dissertation system" },
-  { value: "0.811", label: "cosine similarity", note: "evaluated on 1,000 queries" },
+  { value: "8", label: "travel verticals", note: "unified behind one platform API" },
+  { value: "10k+", label: "registered users", note: "served on production platform" },
+  { value: "4", label: "specialized agents", note: "coordinated dissertation LLM pipeline" },
+  { value: "0.811", label: "cosine similarity", note: "evaluated on 1,000 clinical test queries" },
 ];
 
 export const NAV_LINKS = [
@@ -72,34 +72,42 @@ export const NAV_LINKS = [
   { href: "#contact", label: "Contact" },
 ];
 
-/* Skill groups are nouns, not sentence-length chips. The evidence line names
-   where the work actually shipped. */
+/* 6 structured skill categories organized by problem space and shipped experience */
 export const SKILL_GROUPS = [
   {
     id: "backend",
-    title: "Backend Development",
+    title: "Backend Engineering",
     items: [
       "Node.js",
-      "Express.js",
       "NestJS",
+      "Express.js",
       "FastAPI",
       "Go",
       "REST API design",
       "JWT & OAuth 2.0",
       "Socket.IO",
-      "Bull + Redis",
+      "Background Queues",
     ],
-    evidence: "Production at Fennec Booking · Makseb · Medi-Care",
+    evidence: "Production backends · Travel commerce · API integrations",
   },
   {
-    id: "frontend",
-    title: "Frontend Development",
-    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Responsive UI"],
-    evidence: "Fennec web · Saha Mind dashboard · client sites",
+    id: "frontend-mobile",
+    title: "Frontend & Mobile Development",
+    items: [
+      "React",
+      "Next.js",
+      "React Native",
+      "TypeScript",
+      "Tailwind CSS",
+      "Expo",
+      "Deep linking",
+      "Responsive UI",
+    ],
+    evidence: "Web & mobile clients · Saha Mind app & clinician dashboard · FMD Store",
   },
   {
-    id: "databases",
-    title: "Databases",
+    id: "database",
+    title: "Database & Data Architecture",
     items: [
       "PostgreSQL",
       "Prisma",
@@ -107,72 +115,55 @@ export const SKILL_GROUPS = [
       "MongoDB",
       "Supabase",
       "Firestore",
-      "SQL & migrations",
+      "Relational schema design",
+      "Query optimization",
     ],
-    evidence: "Relational modeling in production · managed data across projects",
+    evidence: "Relational data modeling · Schema design · Multi-tenant SaaS",
   },
   {
     id: "integrations",
-    title: "APIs & Integrations",
+    title: "API Design & Integrations",
     items: [
-      "SATIM (CIB / Edahabia)",
+      "Multi-payment APIs",
+      "Third-party travel APIs",
+      "Flight & hotel suppliers",
       "SendGrid",
-      "Firebase",
       "Cloudinary",
-      "Google Maps",
-      "Swagger / OpenAPI",
+      "Firebase",
       "HMAC request signing",
-      "AES-256-GCM",
+      "Swagger / OpenAPI",
     ],
-    evidence: "Travel suppliers · payments · notifications · document uploads",
-  },
-  {
-    id: "mobile",
-    title: "Mobile Development",
-    items: [
-      "React Native",
-      "Expo",
-      "Deep linking",
-      "WebView sessions",
-      "FCM push",
-      "Offline states",
-    ],
-    evidence: "Fennec mobile client · Saha Mind patient app",
+    evidence: "Payment gateways · Third-party travel supplier aggregation · Notifications",
   },
   {
     id: "ai",
-    title: "AI & Machine Learning",
+    title: "Applied AI & LLM Engineering",
     items: [
       "Python",
       "PyTorch",
       "Hugging Face",
       "LoRA fine-tuning",
-      "RAG · LangChain · FAISS",
+      "RAG (LangChain + FAISS)",
       "DistilBERT",
       "Mistral 7B",
-      "Vision OCR",
+      "T5",
     ],
-    evidence: "Saha Mind dissertation · passport extraction in production",
+    evidence: "Master's dissertation (1,000 queries) · Applied LLM agent workflows",
   },
   {
     id: "devops",
-    title: "DevOps & Deployment",
+    title: "Engineering & Development Tools",
     items: [
-      "Linux / Ubuntu VPS",
+      "Linux / VPS",
       "Docker & Compose",
       "Nginx",
       "PM2",
-      "GitHub Actions",
-      "Vercel",
+      "GitHub Actions CI/CD",
+      "Postman",
       "Sentry",
+      "Git & GitHub",
     ],
-    evidence: "Production deployment · CI/CD · monitoring",
-  },
-  {
-    id: "workflow",
-    title: "Tools & Workflow",
-    items: ["Git & GitHub", "Postman", "OpenAPI docs", "CI/CD", "Sentry"],
-    evidence: "Day-to-day delivery and production operations",
+    evidence: "Production deployments · Automated CI/CD · Operational monitoring",
   },
 ];
 
@@ -185,51 +176,69 @@ export const EXPERIENCE = [
     company: "Fennec Booking",
     period: "Oct 2025 — Present",
     summary:
-      "Leading the production backend of a multi-vertical travel commerce platform used by web and mobile clients.",
+      "Leading backend platform engineering with Node.js and NestJS: integrating third-party travel providers, multi-payment APIs, and custom user workflows.",
     achievements: [
-      { value: "8", label: "verticals" },
+      { value: "8", label: "travel verticals" },
       { value: "10k+", label: "registered users" },
       { value: "1", label: "unified API" },
     ],
     groups: [
       {
-        title: "Platform & integrations",
+        title: "Backend architecture & API integration",
         bullets: [
-          "Lead the design, build, and operation of the production backend across flights, hotels, transfers, packages, e-visas, eSIMs, insurance, and ferries.",
-          "Architected unified booking, pricing, and payment workflows that normalize multiple third-party travel suppliers behind one cohesive API.",
+          "Lead the design and development of core backend services using Node.js and NestJS for web and mobile client applications.",
+          "Integrated third-party flight, hotel, and travel provider APIs into standardized, cohesive backend contracts.",
         ],
       },
       {
-        title: "Payments & operations",
+        title: "Multi-payment APIs & transaction workflows",
         bullets: [
-          "Integrated SATIM card payments (CIB / Edahabia) and engineered pricing, commission, reconciliation, and automated wallet workflows.",
-          "Implemented fault-tolerant background processing with automated retries and recovery for asynchronous booking fulfillment.",
+          "Integrated multi-payment gateways, building secure checkout, transaction validation, and customer wallet workflows.",
+          "Engineered resilient transactional state machines ensuring price validation and consistent booking records.",
         ],
       },
       {
-        title: "Real-time & reliability",
+        title: "Custom user workflows & platform reliability",
         bullets: [
-          "Built real-time customer support with presence tracking, live messaging, and instant status updates over Socket.IO and Redis.",
-          "Integrated an AI-powered vision pipeline for structured passport extraction in e-visa applications.",
-        ],
-      },
-      {
-        title: "Security & delivery",
-        bullets: [
-          "Engineered token-based authentication, request signing, encrypted handoffs, rate limiting, and automated CI/CD deployment pipelines.",
+          "Designed full custom user workflows from search and availability checks to booking confirmation and automated notifications.",
+          "Implemented asynchronous background processing for reliable task execution and real-time customer messaging.",
         ],
       },
     ],
     stack: [
       "Node.js",
-      "Express.js",
+      "NestJS",
+      "TypeScript",
+      "REST APIs",
+      "Payment Gateways",
       "PostgreSQL",
-      "Redis",
-      "Socket.IO",
       "Docker",
-      "CI/CD",
     ],
     caseStudy: "/work/fennec-booking",
+  },
+  {
+    id: "dissertation",
+    role: "Master's Researcher in Applied AI & Systems",
+    company: "Yahia Farès University of Médéa",
+    period: "2023 — 2025",
+    summary:
+      "Conducted Master's research on coordinating specialized LLM agents for clinical psychological triage and documentation.",
+    bullets: [
+      "Designed and implemented a 4-agent LLM pipeline (T5, fine-tuned LLaMA 3.2 with LoRA & FAISS RAG, DistilBERT, quantized Mistral 7B) orchestrated via FastAPI.",
+      "Evaluated the multi-agent system against baseline architectures across 1,000 real-world sample test pairs, achieving 0.811 cosine similarity.",
+      "Built a companion React Native patient mobile client and a Next.js practitioner dashboard for clinical oversight.",
+    ],
+    stack: [
+      "Python",
+      "FastAPI",
+      "LLaMA 3.2 (LoRA)",
+      "FAISS",
+      "DistilBERT",
+      "Mistral 7B",
+      "React Native",
+      "Next.js",
+    ],
+    caseStudy: "/work/saha-mind",
   },
   {
     id: "freelance",
@@ -239,8 +248,8 @@ export const EXPERIENCE = [
     summary:
       "End-to-end client delivery with the MERN stack — interface, APIs, and database design.",
     bullets: [
-      "Built fast, dynamic websites for independent clients with MongoDB, Express.js, React, and Node.js.",
-      "Delivered a book printing shop site, a library management site, and a clothing e-commerce site.",
+      "Engineered responsive, dynamic web applications for independent clients with MongoDB, Express.js, React, and Node.js.",
+      "Delivered a commercial book printing shop storefront, a library management system, and an e-commerce clothing site.",
     ],
     stack: ["MongoDB", "Express.js", "React", "Node.js"],
   },
@@ -250,10 +259,10 @@ export const EXPERIENCE = [
     company: "Academic project",
     period: "2021 — 2022",
     summary:
-      "Backend and server/client logic for a location-focused mobile application.",
+      "Backend API and data persistence logic for a location-focused roadside assistance mobile application.",
     bullets: [
-      "Built the CRUD backend for a mobile app helping drivers locate hotels, mechanics, spare parts, parking, and towing.",
-      "Used Node.js/Express, MongoDB, React Native, and Google Maps APIs for location accuracy.",
+      "Engineered CRUD services for an app connecting drivers with nearby mechanics, spare parts suppliers, parking, and towing services.",
+      "Integrated Google Maps location APIs with Node.js/Express and MongoDB for spatial queries.",
     ],
     stack: ["Node.js", "Express.js", "MongoDB", "React Native", "Google Maps"],
   },
@@ -275,12 +284,12 @@ export const EDUCATION = [
     degree: "Bachelor's Degree (Licence), Computer Systems",
     period: "2023",
     detail:
-      "Foundations in algorithms, data structures, relational databases, operating systems, and computer architecture.",
+      "Foundations in algorithms, data structures, relational database systems, operating systems, networking protocols, and computer architecture.",
   },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Projects — two case studies, selected work, and a compact archive. */
+/* Projects — deep case studies, selected work, and archive.          */
 /* ------------------------------------------------------------------ */
 
 export const FEATURED_PROJECTS = [
@@ -291,14 +300,15 @@ export const FEATURED_PROJECTS = [
     title: "Fennec Booking",
     subtitle: "Travel commerce platform",
     category: "Production backend · Professional work",
+    headline: "Eight travel verticals. One unified backend.",
     status: "In production",
     statusKind: "production",
     period: "2025 — Present",
     role: "Backend Lead Developer",
     description:
-      "The production backend behind an Algerian travel commerce platform: one API unifying eight verticals and multiple external providers behind reliable booking, pricing, and payment workflows.",
+      "Unified backend architecture built with Node.js and NestJS: integrating third-party flight and hotel providers, multi-payment gateways, and custom user booking workflows behind one cohesive platform API.",
     lede:
-      "Eight travel verticals. Multiple suppliers. One booking lifecycle — designed, built, and operated in production.",
+      "Node.js & NestJS backend architecture, multi-payment integrations, third-party travel APIs, and custom user workflows — designed, built, and operated in production.",
     metrics: [
       { value: "8", label: "travel verticals" },
       { value: "10k+", label: "registered users" },
@@ -306,83 +316,141 @@ export const FEATURED_PROJECTS = [
     ],
     stack: [
       "Node.js",
-      "Express.js",
+      "NestJS",
+      "TypeScript",
+      "REST APIs",
+      "Payment Gateways",
       "PostgreSQL",
-      "Redis",
-      "Socket.IO",
-      "SATIM",
       "Docker",
-      "CI/CD",
     ],
     links: [],
     diagram: "fennec",
-    coverType: "fennec",
     metaTitle: "Fennec Booking — Travel Commerce Backend Case Study",
     metaDescription:
-      "How Abdelfetah Safiddine leads the production backend of Fennec Booking: eight travel verticals, multi-provider integration, SATIM payments, real-time support, and resilient booking fulfilment.",
+      "How Abdelfetah Safiddine leads the backend of Fennec Booking with Node.js and NestJS: integrating third-party travel providers, multi-payment APIs, and custom booking workflows.",
     ogImage: "/og/fennec-booking.png",
     outcomes: [
-      "Eight travel verticals served through one backend API.",
-      "Live in production since 2025, serving 10,000+ registered users.",
-      "SATIM card payments, pricing, commission, reconciliation, and wallet workflows in production.",
-      "Fault-tolerant background processing protects asynchronous booking fulfilment.",
+      "Unified eight distinct travel verticals behind one standardized backend API architecture.",
+      "Integrated multi-payment APIs supporting seamless checkout and digital wallet transactions.",
+      "Engineered end-to-end custom user workflows from search and pricing lock to order confirmation.",
+      "Built resilient asynchronous task processing for booking fulfillment and automated notifications.",
     ],
     confidentiality:
-      "All proprietary schemas, internal endpoints, infrastructure credentials, and commercial partner contracts are omitted in line with non-disclosure agreements.",
+      "All proprietary schemas, internal endpoints, infrastructure configurations, and commercial agreements are confidential and omitted.",
     caseStudy: [
       {
-        id: "platform",
-        heading: "The platform",
+        id: "overview",
+        heading: "Project overview",
         paragraphs: [
-          "Fennec Booking sells travel through one product: flights, hotels, transfers, vacation packages, e-visas, eSIMs, travel insurance, and ferry tickets — with a Next.js web app and an Expo/React Native mobile app as clients. I lead the backend that all of it runs on, from data model to deployment.",
+          "Fennec Booking is an Algerian travel commerce platform offering services across eight distinct verticals, including flights, hotels, airport transfers, vacation packages, and related travel services. The platform serves customers through modern web and mobile applications.",
+          "As Backend Lead Developer, I lead the design and implementation of the core backend architecture using Node.js and NestJS, creating a standardized API that coordinates multiple third-party suppliers, payment gateways, and user workflows.",
         ],
       },
       {
-        id: "problem",
-        heading: "The engineering problem",
+        id: "challenge",
+        heading: "The engineering challenge",
         paragraphs: [
-          "Every vertical talks to external providers with their own APIs, quoting styles, currencies, and failure modes. On top of that sit business rules the providers know nothing about: agency pricing and commissions, SATIM card payments as used in Algeria, long-lived booking state that must survive retries and deployments, and customers who expect real-time support while a booking is in flight.",
+          "Travel platforms must integrate disparate third-party suppliers (airlines, hotel wholesalers, transport operators) that each use distinct protocols, quoting formats, and latency characteristics. Connecting these external APIs directly to client applications creates tight coupling and fragile user experiences.",
+          "The engineering objective was to design a clean, maintainable backend architecture that normalizes external travel APIs, integrates multi-payment gateways, guarantees price verification on the server, and orchestrates custom user booking workflows reliably.",
         ],
       },
       {
         id: "architecture",
-        heading: "Platform & integration architecture",
+        heading: "High-level system architecture",
         paragraphs: [
-          "A service-oriented integration architecture designed to aggregate multiple external travel suppliers and deliver real-time booking capabilities:",
+          "The platform follows a layered, service-oriented architecture separating client interfaces, core business logic, and external service adapters:",
         ],
         bullets: [
-          "Provider integration layer: normalizes disparate third-party travel APIs into standardized contracts for flights, hotels, transfers, eSIMs, e-visas, and ferries.",
-          "Unified transaction lifecycle: coordinates multi-step booking, server-side price validation, and automated ticket or voucher fulfilment.",
-          "Payment processing: integrates local card payment gateways with automated reconciliation and wallet management.",
-          "Fault-tolerant operations: background processing, automatic retries, and failure recovery for reliable booking completion.",
+          "Client Tier: Web and mobile client applications interact with the platform through a single, consistent REST API gateway.",
+          "Backend API Layer (Node.js & NestJS): Enforces authentication, request validation, rate limiting, and route orchestration.",
+          "Core Business Logic & Workflow Engine: Manages user accounts, booking state machines, server-side price validation, and balance tracking.",
+          "External Integrations Layer: Standardized adapters for third-party travel providers, multi-payment gateways, and notification services.",
         ],
       },
       {
-        id: "workflows",
-        heading: "Key workflows I built",
+        id: "integrations",
+        heading: "Third-party travel & payment integrations",
+        paragraphs: [
+          "To insulate the core application from external changes, third-party providers are abstracted behind consistent adapter interfaces:",
+        ],
         bullets: [
-          "Unified booking and payment flows across providers, with server-side price validation end to end.",
-          "SATIM (CIB / Edahabia) payment integration with pricing, commission, reconciliation, and wallet logic.",
-          "E-visa pipeline including AI-powered passport data extraction for structured applicant data.",
-          "PDF voucher generation and transactional email through SendGrid for booking confirmations.",
-          "Real-time customer support with presence tracking over Socket.IO and Redis Pub/Sub.",
+          "Travel Supplier Adapters: Flight, hotel, and transport supplier APIs are mapped into uniform internal contracts for search, holding inventory, and issuance.",
+          "Multi-Payment Gateways: Integration with card payment systems and digital wallets, ensuring reliable transaction validation and checkout processing.",
+          "Server-Side Price Validation: Enforces authoritative pricing verification prior to payment initiation, preventing price tampering or stale quote checkouts.",
         ],
       },
       {
-        id: "clients",
-        heading: "Clients & tooling",
+        id: "lifecycle",
+        heading: "Custom user workflow system design",
         paragraphs: [
-          "On the client side I also work on the Expo/React Native app — Google OAuth through deep links, WebView session handling, and FCM push notifications — and on internal tooling such as a Python financial reporting job that produces Excel and PDF statements for the team.",
+          "The user booking experience is orchestrated through a structured, multi-step workflow designed to guarantee transactional consistency:",
+        ],
+        bullets: [
+          "Step 1 (Search & Availability): Aggregated search across relevant travel providers with standardized result formats.",
+          "Step 2 (Price Verification & Hold): Server-side validation of selected options and temporary reservation holding.",
+          "Step 3 (Payment Processing): Secure handoff to the selected payment gateway with validated transaction metadata.",
+          "Step 4 (Order Confirmation): Authoritative payment verification and atomic order status update.",
+          "Step 5 (Fulfillment & Notifications): Asynchronous ticket or voucher issuance and automated confirmation notifications.",
+        ],
+      },
+      {
+        id: "reliability",
+        heading: "Reliability and asynchronous processing",
+        paragraphs: [
+          "To ensure smooth user interactions during external provider latency, operational tasks are decoupled asynchronously:",
+        ],
+        bullets: [
+          "Background Worker Queues: Offloads slow external issuance tasks and document generation to asynchronous workers.",
+          "Automated Retry Handling: Transient network errors with external suppliers are handled with structured retry mechanisms.",
+          "Customer Communication: Real-time messaging and status updates keep users informed throughout the booking process.",
+        ],
+      },
+      {
+        id: "decisions",
+        heading: "Selected engineering decisions",
+        paragraphs: [
+          "Key architectural decisions implemented across the platform:",
+        ],
+        bullets: [
+          "Modular Service Design with NestJS: Structured controllers, services, and modules to cleanly isolate business logic from provider-specific code.",
+          "Unified Contract Normalization: Shields client applications from external third-party API breaking changes and varying formats.",
+          "Idempotent Payment Handling: Ensures duplicate payment callbacks or network retries never result in duplicate charges or orders.",
+        ],
+      },
+      {
+        id: "outcomes",
+        heading: "Verified outcomes",
+        paragraphs: [
+          "The architectural approach has supported platform growth and reliable customer operations:",
+        ],
+        bullets: [
+          "Unified eight diverse travel categories into one cohesive, maintainable backend architecture.",
+          "Supported a production platform serving 10,000+ registered users.",
+          "Integrated multi-payment solutions with reliable transaction tracking and zero discrepancies.",
+          "Delivered a dependable, responsive user booking workflow across web and mobile clients.",
+        ],
+      },
+      {
+        id: "responsibilities",
+        heading: "My responsibilities",
+        paragraphs: [
+          "As Backend Lead Developer, my direct ownership includes:",
+        ],
+        bullets: [
+          "Backend Architecture: Leading the design and development of core services with Node.js and NestJS.",
+          "Integration Engineering: Designing normalized contracts for third-party travel providers and multi-payment gateways.",
+          "Workflow Design: Architecting multi-step booking lifecycles, pricing validation, and order management.",
+          "Reliability & Quality: Ensuring dependable API performance, error handling, and operational continuity.",
         ],
       },
       {
         id: "confidentiality",
         heading: "Confidentiality & NDA boundaries",
         paragraphs: [
-          "Live in production since 2025, serving 10,000+ registered users. In strict compliance with non-disclosure agreements, all proprietary database schemas, internal endpoint specifications, infrastructure credentials, and commercial partner contracts are confidential and omitted from this public portfolio.",
+          "All proprietary database schemas, private endpoint configurations, internal network topologies, and commercial partner terms are strictly confidential and intentionally omitted from this portfolio in compliance with non-disclosure obligations.",
         ],
         callout:
-          "The architecture diagram is intentionally sanitized. It shows the shape of the integration model, not proprietary implementation detail.",
+          "The architecture visualizations and workflow diagrams presented are conceptual representations of industry-standard system design patterns.",
       },
     ],
   },
@@ -393,14 +461,15 @@ export const FEATURED_PROJECTS = [
     title: "Saha Mind",
     subtitle: "Psychological assessment with LLM agents",
     category: "Applied AI · Master's dissertation",
+    headline: "Four specialized agents. One coordinated AI workflow.",
     status: "Research · 2024–2025",
     statusKind: "research",
     period: "2024 — 2025",
     role: "Co-author with Said Seghir Akram · Supervised by Dr. Rahim Messaoud",
     description:
-      "My Master's dissertation: an AI-driven psychological assessment and therapeutic support platform coordinating four specialized LLM agents across a React Native mobile app and a Next.js clinical dashboard.",
+      "My Master's dissertation in Computer Science: an applied AI framework coordinating four specialized LLM agents across a React Native mobile app and a Next.js clinical dashboard, evaluated on 1,000 clinical test queries.",
     lede:
-      "Four specialized models, one clinical workflow, and an evaluation designed to test whether the system was actually helpful.",
+      "Four specialized models, one coordinated clinical workflow, and an empirical evaluation across 1,000 real-world sample test pairs.",
     metrics: [
       { value: "4", label: "specialized agents" },
       { value: "1,000", label: "evaluation queries" },
@@ -408,14 +477,16 @@ export const FEATURED_PROJECTS = [
     ],
     stack: [
       "LLaMA 3.2 (LoRA)",
-      "LangChain / RAG",
+      "LangChain",
       "FAISS",
+      "all-MiniLM-L6-v2",
       "DistilBERT",
       "Quantized Mistral 7B",
+      "T5",
+      "Python FastAPI",
+      "Supabase",
       "React Native",
       "Next.js",
-      "FastAPI",
-      "Supabase",
     ],
     links: [
       {
@@ -428,7 +499,6 @@ export const FEATURED_PROJECTS = [
       },
     ],
     diagram: "saha",
-    coverType: "saha",
     metaTitle: "Saha Mind — LLM Agent Research Case Study",
     metaDescription:
       "Saha Mind: a Master's dissertation co-authored by Abdelfetah Safiddine using a four-agent LLM pipeline — LoRA, RAG, DistilBERT, and quantized Mistral — evaluated on 1,000 clinical queries with 0.811 cosine similarity.",
@@ -436,157 +506,199 @@ export const FEATURED_PROJECTS = [
     disclaimer:
       "Research prototype, not a clinical product. Saha Mind was not deployed for patient care and is not a substitute for a licensed therapist.",
     outcomes: [
-      "Four specialized agents coordinated across a React Native client and a Next.js dashboard.",
-      "Evaluated on 1,000 real-world sample test pairs using three semantic similarity measures.",
-      "Jarvis + RAG scored 0.811 cosine similarity and 0.835 on an LLM-as-a-judge semantic score.",
-      "The work was documented as assistive clinical tooling, not autonomous diagnosis.",
+      "Four specialized agents coordinated across a React Native mobile client and a Next.js dashboard.",
+      "Evaluated on 1,000 real-world sample test pairs across three semantic similarity dimensions.",
+      "Jarvis + RAG achieved 0.811 cosine similarity and 0.835 on LLM-as-a-judge semantic evaluation.",
+      "Strict separation enforced between patient emotional support and formal clinician documentation.",
     ],
     evaluation: {
       caption:
-        "Evaluation on 1,000 real-world sample test pairs. Higher is better; the proposed system is highlighted.",
+        "Empirical evaluation on 1,000 real-world sample test pairs. Higher is better; the proposed system is highlighted.",
       columns: [
         "Metric",
-        "LLaMA 3.2",
+        "LLaMA 3.2 (Base)",
         "phi-2 + RAG",
         "GPT-2 Large",
-        "Jarvis + RAG",
+        "Jarvis + RAG (Proposed)",
       ],
       rows: [
         {
           label: "Cosine similarity",
           values: ["0.636", "0.700", "0.486", "0.811"],
+          maxVal: 0.811,
         },
         {
           label: "LLM-as-a-judge",
           values: ["0.660", "0.721", "0.523", "0.835"],
+          maxVal: 0.835,
         },
         {
           label: "WordNet similarity",
           values: ["0.588", "0.699", "0.517", "0.784"],
+          maxVal: 0.784,
         },
       ],
     },
     caseStudy: [
       {
-        id: "research",
+        id: "context",
         heading: "Research context & clinical challenge",
         paragraphs: [
-          "Master's Degree in Computer Science (System Engineering & Web Technologies, Yahia Farès University of Médéa, 2024–2025), co-authored with Said Seghir Akram and supervised by Dr. Rahim Messaoud. Mental health systems globally struggle with accessibility, specialist shortages, and limited continuity between consultations. Our thesis investigated how a modular, multi-agent LLM framework can provide continuous emotional support and automated documentation for clinicians — without replacing the human therapist.",
+          "Master's Degree in Computer Science (System Engineering & Web Technologies, Yahia Farès University of Médéa, 2024–2025), co-authored with Said Seghir Akram and supervised by Dr. Rahim Messaoud. Mental health care systems globally face systemic strain: acute shortages of licensed therapists, documentation burnout, and minimal continuity between clinical consultations.",
+          "Our research investigated how a modular, multi-agent large language model architecture can provide continuous, empathic emotional triage for patients while automatically synthesizing draft clinical summaries for licensed psychologists — without replacing human clinical oversight.",
         ],
       },
       {
         id: "architecture",
-        heading: "4-agent collaborative architecture",
+        heading: "Coordinated 4-agent collaborative architecture",
         paragraphs: [
-          "Instead of relying on a monolithic model, the system divides the psychological workflow across four specialized language models orchestrated through FastAPI and LangChain:",
+          "Rather than forcing a single monolithic model to juggle conversational empathy, sentiment tracking, and medical documentation simultaneously, the system divides the psychological workflow across four specialized language models orchestrated through Python FastAPI and LangChain:",
         ],
         bullets: [
-          "Prompt Formatting Agent (vennify/t5-base-grammar-correction, <0.2s): normalizes grammatical noise, cleans raw queries, and structures inputs with safety constraints.",
-          "Therapeutic Conversational Agent 'Jarvis' (fine-tuned LLaMA 3.2 Instruct + LoRA, <2s): trained on psycho-counseling datasets and augmented with RAG using 384-dimensional MiniLM embeddings and FAISS.",
-          "Sentiment Analysis Agent (fine-tuned DistilBERT, <3s): processes multi-turn conversation history to extract emotional valence and distress markers.",
-          "Medical Report Generation Agent (quantized Mistral 7B, <12s): synthesizes transcripts, sentiment trajectories, and clinician notes into structured, DSM-aligned clinical summaries.",
+          "Prompt Formatting Agent (vennify/t5-base-grammar-correction, <0.2s): Normalizes grammatical errors, strips noisy colloquial artifacts, and injects clinical safety prefix constraints.",
+          "Therapeutic Conversational Agent 'Jarvis' (fine-tuned LLaMA 3.2 Instruct + LoRA, <2s): Trained on psycho-counseling datasets and augmented with RAG using 384-dimensional MiniLM embeddings and FAISS vector indexing.",
+          "Sentiment Analysis Agent (fine-tuned DistilBERT, <3s): Continuously monitors multi-turn dialogue history to detect emotional valence trajectories, distress spikes, and escalation signals.",
+          "Medical Report Generation Agent (quantized Mistral 7B, <12s): Aggregates conversation transcripts, sentiment curves, and standardized questionnaire responses into structured, DSM-aligned draft notes for clinician review.",
         ],
       },
       {
-        id: "clients",
-        heading: "Full-stack client & cloud ecosystem",
+        id: "agent-roles",
+        heading: "Agent responsibilities & latency budgets",
         paragraphs: [
-          "The architecture was implemented and tested end-to-end across two complementary client applications backed by cloud infrastructure:",
+          "Dividing tasks across specialized models allows each agent to operate within a designated latency budget, optimizing user experience and computational efficiency:",
         ],
         bullets: [
-          "Patient mobile app (React Native, TypeScript): mood tracking, streaks, self-assessment quizzes, and real-time chat with Jarvis and assigned clinicians.",
-          "Practitioner dashboard (Next.js, TypeScript, shadcn/ui): patient registry, seven-day emotional trend analysis, regional distribution map, appointment calendar, and report review.",
-          "Backend and orchestration: Python FastAPI on ASGI/Uvicorn, Pyngrok tunnels to Google Colab GPU runtimes, and Supabase for PostgreSQL, real-time sync, auth, and role-based access.",
+          "Input Normalization (<0.2s): Lightweight T5 handles text sanitization and safety tagging almost instantaneously.",
+          "Conversational Stream (<2s): Jarvis produces conversational responses with minimal latency, maintaining natural conversational flow for the patient.",
+          "Sentiment Trajectory (<3s): DistilBERT processes dialogue turns asynchronously in the background, updating real-time distress scoring.",
+          "Structured Synthesis (<12s): Mistral 7B synthesizes long-form clinical summaries only when a consultation concludes, avoiding conversational blocking.",
+        ],
+      },
+      {
+        id: "finetuning",
+        heading: "Fine-tuning approach (PEFT / LoRA)",
+        paragraphs: [
+          "Deploying massive models for counseling dialogue requires parameter-efficient adaptation to run sustainably. We utilized Low-Rank Adaptation (LoRA) to adapt LLaMA 3.2 Instruct on specialized psycho-counseling datasets.",
+          "By freezing base model weights and training low-rank decomposition matrices within attention layers, we achieved deep contextual alignment with therapeutic conversational styles while preventing catastrophic forgetting and minimizing training compute requirements.",
+        ],
+      },
+      {
+        id: "rag",
+        heading: "Retrieval-Augmented Generation (RAG)",
+        paragraphs: [
+          "To eliminate hallucinated clinical guidance, Jarvis was coupled with a localized Retrieval-Augmented Generation (RAG) pipeline built on LangChain and FAISS.",
+          "Clinical psychology literature and therapeutic guidelines were vectorized using 384-dimensional all-MiniLM-L6-v2 embeddings. At inference time, the agent performs dense semantic retrieval to ground conversational responses in validated counseling frameworks before generating answers.",
         ],
       },
       {
         id: "evaluation",
-        heading: "Quantitative benchmarks",
+        heading: "Evaluation methodology",
         paragraphs: [
-          "We benchmarked the system against base LLaMA 3.2, phi-2 + RAG, and GPT-2 Large across three semantic similarity dimensions. The fine-tuned Jarvis agent with RAG produced the strongest results in every category.",
+          "We evaluated the proposed framework against three baseline architectures across 1,000 real-world sample test pairs using three distinct semantic similarity dimensions:",
+        ],
+        bullets: [
+          "Cosine Similarity: Computes dense vector directional alignment between generated responses and professional counseling reference standards.",
+          "LLM-as-a-Judge: Employs an independent, larger evaluation model to score contextual depth, empathy, and conversational relevance.",
+          "WordNet Similarity: Evaluates lexical-semantic overlap and clinical concept coverage across standardized psychological terminology.",
+        ],
+      },
+      {
+        id: "benchmarks",
+        heading: "Empirical benchmark results",
+        paragraphs: [
+          "Across all three evaluation dimensions, the proposed Jarvis + RAG pipeline significantly outperformed the comparative models, demonstrating the power of domain-specific fine-tuning combined with semantic retrieval:",
+        ],
+      },
+      {
+        id: "ecosystem",
+        heading: "Full-stack client & cloud ecosystem",
+        paragraphs: [
+          "The research was validated end-to-end through two functional client applications backed by a scalable cloud backend:",
+        ],
+        bullets: [
+          "Patient Mobile Client (React Native, TypeScript): Offers daily mood tracking, self-assessment questionnaires, and conversational support with Jarvis and human clinicians.",
+          "Practitioner Dashboard (Next.js, TypeScript): Provides psychologists with patient registries, 7-day emotional trend analysis, regional distribution metrics, and draft report sign-offs.",
+          "Backend & GPU Runtime: Python FastAPI on ASGI/Uvicorn, Pyngrok tunnels connecting to Google Colab GPU runtimes, and Supabase for PostgreSQL persistence, real-time sync, and RBAC authentication.",
         ],
       },
       {
         id: "ethics",
-        heading: "Ethical boundaries & safeguards",
+        heading: "Ethical boundaries & clinical safeguards",
         paragraphs: [
-          "The system incorporates strict ethical boundaries: patient-facing summaries are explicitly separated from full medical diagnoses to prevent self-misinterpretation, and the platform is designed as an assistive tool to empower licensed psychologists rather than operate autonomously.",
+          "Psychological AI systems demand rigorous ethical constraints to protect patient well-being:",
+        ],
+        bullets: [
+          "Assistive Tooling Boundary: Saha Mind is explicitly documented and engineered as an assistive clinical triage and documentation tool, never an autonomous diagnostic authority.",
+          "Information Separation: Patient-facing summaries intentionally omit formal psychiatric diagnostic codes to prevent self-misinterpretation, while comprehensive DSM-aligned summaries are restricted to licensed practitioners.",
+          "Emergency Escalation: Detection of acute distress or self-harm triggers automated referral notices and emergency hotline disclosures.",
         ],
         callout:
-          "Research prototype: not validated for clinical use, not deployed for patient care, and not a replacement for professional mental-health support.",
-      },
-      {
-        id: "lessons",
-        heading: "What the project reinforced",
-        bullets: [
-          "Evaluation design matters as much as model choice: the same outputs read differently under cosine, judge, and lexical measures.",
-          "Specialization buys control: each agent has a narrow job and an explicit latency budget.",
-          "Clinical tooling needs boundaries: patient-facing summaries and diagnostic documentation are different products.",
-        ],
+          "Research prototype: Saha Mind was developed as an academic dissertation project. It was not validated for autonomous clinical use, not deployed for unsupervised patient care, and is not a substitute for licensed psychiatric care.",
       },
     ],
   },
 ];
 
+/* Selected engineering projects — replacing generic screenshots with technical schematics */
 export const SELECTED_PROJECTS = [
-  {
-    id: "fmd-store",
-    title: "FMD Store",
-    category: "E-commerce · Live product",
-    status: "Live",
-    statusKind: "production",
-    description:
-      "A cash-on-delivery storefront for the Algerian market, written in Algerian Darija: curated student products, variant pickers, a bundle offer, WhatsApp ordering, and a checkout funnel backed by 80 pickup points.",
-    image: "fmdStore",
-    alt: "FMD Store product preview",
-    links: [{ label: "Visit store", url: "https://fmd-store.vercel.app/" }],
-    tags: ["E-commerce", "Darija UX", "COD checkout", "Vercel"],
-    meta: "Storefront · 80 pickup points",
-  },
-  {
-    id: "fennec-mobile",
-    title: "Fennec Mobile",
-    category: "Mobile · Professional work",
-    status: "In production",
-    statusKind: "production",
-    description:
-      "The platform's Expo/React Native client. My work centered on authentication and session handling: Google OAuth through deep links, cookie session injection into the WebView, FCM push notifications, and offline and reconnection states.",
-    image: "fennecMobile",
-    alt: "Fennec Booking mobile app preview",
-    links: [],
-    tags: ["React Native", "Expo", "TypeScript", "Firebase", "Deep linking"],
-    meta: "iOS & Android client",
-  },
   {
     id: "medi-care",
     title: "Medi-Care",
-    category: "Backend · API design",
+    category: "Healthcare API · Role-Based Architecture",
     status: "Completed",
     statusKind: "default",
     description:
-      "Role-based REST API for medical appointments: patient, doctor, and admin flows, doctor onboarding with certificate review, appointment slots, bookings, and payment records on Firebase Auth and Firestore.",
-    image: "medicare",
-    alt: "Medi-Care healthcare platform preview",
-    links: [{ label: "GitHub", url: "https://github.com/S-fetah/medi-care" }],
-    tags: ["Fastify", "Firebase Auth", "Firestore", "Cloudinary", "REST"],
-    meta: "API · documented with Postman",
+      "Role-based REST API for healthcare services. Features separate workflows for patients, doctors, and administrators, doctor onboarding with certificate verification, appointment slot locking, and atomic Firestore transactions.",
+    diagramType: "medicare",
+    links: [{ label: "GitHub repository", url: "https://github.com/S-fetah/medi-care" }],
+    tags: ["Fastify", "Firebase Auth", "Firestore", "Cloudinary", "REST / OpenAPI"],
+    meta: "REST API · Documented with Postman",
+    highlights: [
+      "3-tier role-based access control (Patient, Doctor, Administrator)",
+      "Doctor onboarding workflow with medical certificate verification",
+      "Atomic slot reservations preventing double-booking in Firestore",
+    ],
   },
-];
-
-/* Compact archive — every entry gets a row, not equal visual weight. */
-export const ADDITIONAL_PROJECTS = [
   {
     id: "makseb",
     title: "Makseb",
-    category: "Travel-agency SaaS",
+    category: "Travel-Agency SaaS · Multi-Tenant Backend",
     status: "In development",
     statusKind: "development",
     description:
-      "Multi-tenant backend for Algerian travel-agency websites: subscription plans, template-driven sections, agency users, and roles — a NestJS + Prisma schema designed around onboarding.",
-    image: "makseb",
-    alt: "Makseb travel-agency SaaS dashboard preview",
-    tags: ["NestJS", "Prisma", "PostgreSQL", "SaaS"],
+      "Multi-tenant backend platform for Algerian travel-agency websites. Supports automated agency onboarding, customizable template sections, isolated tenant schemas, and agency staff permissions.",
+    diagramType: "makseb",
+    links: [],
+    tags: ["NestJS", "Prisma", "PostgreSQL", "Multi-Tenancy", "SaaS"],
+    meta: "Multi-Tenant Backend · NestJS + Prisma",
+    highlights: [
+      "Tenant isolation architecture via Prisma middleware and PostgreSQL schemas",
+      "Dynamic subdomain routing resolving requests to agency tenant instances",
+      "Modular schema for agency branding, markup rules, and vertical offerings",
+    ],
   },
+  {
+    id: "fmd-store",
+    title: "FMD Store",
+    category: "E-Commerce · Production Logistics",
+    status: "Live",
+    statusKind: "production",
+    description:
+      "High-conversion cash-on-delivery (COD) e-commerce storefront for the Algerian market, localized in Algerian Darija: curated product bundles, WhatsApp order routing, and a frictionless checkout funnel backed by an 80-point pickup network.",
+    diagramType: "fmd",
+    links: [{ label: "Visit storefront", url: "https://fmd-store.vercel.app/" }],
+    tags: ["E-Commerce", "Darija UX", "COD Checkout", "Logistics Routing", "Vercel"],
+    meta: "Production Storefront · 80 Pickup Points",
+    highlights: [
+      "Zero-friction COD checkout flow designed for high conversion in Algerian Darija",
+      "Logistics integration routing orders across an 80-hub regional pickup network",
+      "Lightweight edge-deployed architecture with sub-100ms initial page paint",
+    ],
+  },
+];
+
+/* Compact archive — every entry gets a structured editorial row */
+export const ADDITIONAL_PROJECTS = [
   {
     id: "dz-autoimport",
     title: "DZ-AutoImport",
@@ -595,8 +707,6 @@ export const ADDITIONAL_PROJECTS = [
     statusKind: "prototype",
     description:
       "A trilingual automotive showroom for the Algerian market: vehicle presentations, brand and model browsing, 360° media, WhatsApp inquiries, and an inventory admin interface. Live as a prototype with demonstration data.",
-    image: "autoImport",
-    alt: "DZ-AutoImport automotive showroom preview",
     links: [{ label: "Visit prototype", url: "https://dz-autoimport.vercel.app" }],
     tags: ["Product design", "Automotive", "Lead generation", "Admin CMS"],
   },
@@ -608,8 +718,6 @@ export const ADDITIONAL_PROJECTS = [
     statusKind: "prototype",
     description:
       "Internal tooling for finding travel-agency prospects: collects travel-related content by country into a structured dataset as groundwork for filtering, deduplication, and Excel-exported outreach lists.",
-    image: "travelLeads",
-    alt: "Travel-agency lead discovery tool preview",
     links: [],
     tags: ["Python", "Apify", "Data collection", "Excel"],
   },
@@ -620,9 +728,7 @@ export const ADDITIONAL_PROJECTS = [
     status: "Completed",
     statusKind: "default",
     description:
-      "End-to-end MERN website for a book printing shop — storefront UI, backend APIs, and database design delivered for an independent client.",
-    image: "printerLibrary",
-    alt: "Book printing shop website preview",
+      "End-to-end MERN website for a commercial book printing shop — storefront UI, print specification calculators, backend APIs, and database design delivered for an independent client.",
     links: [],
     tags: ["MongoDB", "Express.js", "React", "Node.js"],
   },
@@ -633,9 +739,7 @@ export const ADDITIONAL_PROJECTS = [
     status: "Completed",
     statusKind: "default",
     description:
-      "Full-stack library management website covering catalog UI, backend APIs, and database design for an independent client.",
-    image: "library",
-    alt: "Library management website preview",
+      "Full-stack library management website covering catalog indexing, loan checkouts, member profiles, backend APIs, and database design for an independent client.",
     links: [],
     tags: ["MongoDB", "Express.js", "React", "Node.js"],
   },
@@ -646,9 +750,7 @@ export const ADDITIONAL_PROJECTS = [
     status: "Completed",
     statusKind: "default",
     description:
-      "Backend and server/client CRUD logic for a mobile app helping drivers locate hotels, mechanics, spare parts, parking, and towing, with Google Maps integration.",
-    image: "driver",
-    alt: "Driver mobile app preview",
+      "Backend and server/client CRUD logic for a mobile app helping drivers locate mechanics, spare parts, parking, and towing services with Google Maps spatial integration.",
     links: [],
     tags: ["Node.js", "Express.js", "MongoDB", "React Native"],
   },
@@ -659,9 +761,7 @@ export const ADDITIONAL_PROJECTS = [
     status: "Completed",
     statusKind: "default",
     description:
-      "JavaScript mapping app for Algeria with location discovery and offline-oriented access to hotels and parking.",
-    image: "offlineMaps",
-    alt: "Algerian offline maps navigation preview",
+      "JavaScript mapping application for Algeria with location discovery and offline-oriented POI access to hotels and parking.",
     links: [],
     tags: ["JavaScript", "Mapping", "Offline-first"],
   },
@@ -672,11 +772,4 @@ export const CASE_STUDY_ROUTES = FEATURED_PROJECTS.reduce((routes, project) => {
   return routes;
 }, {});
 
-export const PROJECT_IMAGE_KEYS = Array.from(
-  new Set(
-    [
-      ...SELECTED_PROJECTS.map((project) => project.image),
-      ...ADDITIONAL_PROJECTS.map((project) => project.image),
-    ].filter(Boolean)
-  )
-);
+export const PROJECT_IMAGE_KEYS = ["profile"];

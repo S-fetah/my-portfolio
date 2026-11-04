@@ -6,7 +6,9 @@ import { FEATURED_PROJECTS, PROFILE } from "../data/content";
 import { getMetaForPath } from "../lib/seo";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import FennecArchitecture from "../components/common/diagrams/FennecArchitecture";
+import FennecLifecycleDiagram from "../components/common/diagrams/FennecLifecycleDiagram";
 import SahaMindSystem from "../components/common/diagrams/SahaMindSystem";
+import SahaBenchmarkChart from "../components/common/diagrams/SahaBenchmarkChart";
 import StatusBadge from "../components/common/StatusBadge";
 import styles from "./CaseStudyPage.module.css";
 
@@ -14,63 +16,21 @@ function Diagram({ project }) {
   const isFennec = project.id === "fennec-platform";
   return (
     <figure className={styles.figure}>
-      <p className={styles.scrollHint}>Scroll to pan the diagram</p>
+      <p className={styles.scrollHint}>Scroll horizontally to pan diagram</p>
       <div
         className={styles.diagramScroll}
         tabIndex={0}
         role="group"
-        aria-label="Architecture diagram. Scroll horizontally on small screens."
+        aria-label="Architecture diagram. Scroll horizontally on smaller viewports."
       >
         {isFennec ? <FennecArchitecture /> : <SahaMindSystem />}
       </div>
       <figcaption>
         {isFennec
-          ? "Sanitized high-level integration architecture. Proprietary schemas and internal endpoints are omitted."
-          : "The four-agent pipeline and supporting infrastructure, as designed for the dissertation."}
+          ? "Conceptual service-oriented architecture showing client tiers, Node.js and NestJS backend API, and external service integrations."
+          : "Four-agent coordinated pipeline and cloud runtime architecture from the Master's dissertation (Yahia Farès University)."}
       </figcaption>
     </figure>
-  );
-}
-
-function EvaluationTable({ evaluation }) {
-  const systems = evaluation.columns.slice(1);
-  return (
-    <div className={styles.tableWrap}>
-      <table className={styles.table}>
-        <caption>{evaluation.caption}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{evaluation.columns[0]}</th>
-            {systems.map((system, index) => (
-              <th
-                key={system}
-                scope="col"
-                className={index === systems.length - 1 ? styles.highlight : ""}
-              >
-                {system}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {evaluation.rows.map((row) => (
-            <tr key={row.label}>
-              <th scope="row">{row.label}</th>
-              {row.values.map((value, index) => (
-                <td
-                  key={`${row.label}-${systems[index]}`}
-                  className={
-                    index === row.values.length - 1 ? styles.highlight : ""
-                  }
-                >
-                  {value}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }
 
@@ -78,14 +38,11 @@ Diagram.propTypes = {
   project: PropTypes.object.isRequired,
 };
 
-EvaluationTable.propTypes = {
-  evaluation: PropTypes.object.isRequired,
-};
-
 function CaseStudyPage({ project }) {
   const meta = useMemo(() => getMetaForPath(project.route), [project.route]);
   useDocumentMeta(meta);
 
+  const isFennec = project.id === "fennec-platform";
   const nextProject =
     FEATURED_PROJECTS.find((item) => item.id !== project.id) ??
     FEATURED_PROJECTS[0];
@@ -96,10 +53,10 @@ function CaseStudyPage({ project }) {
         <div className="container">
           <Link to="/#work" className={styles.backLink}>
             <ArrowLeft size={15} aria-hidden="true" />
-            All work
+            Back to Selected Work
           </Link>
           <span className={styles.topbarIndex}>
-            Case study / {project.slug === "fennec-booking" ? "01" : "02"}
+            Case study / {isFennec ? "01" : "02"}
           </span>
         </div>
       </div>
@@ -109,6 +66,9 @@ function CaseStudyPage({ project }) {
           <div className={styles.heroMain}>
             <p className={styles.kicker}>{project.category}</p>
             <h1>{project.title}</h1>
+            {project.headline && (
+              <p className={styles.headline}>&ldquo;{project.headline}&rdquo;</p>
+            )}
             <p className={styles.subtitle}>{project.subtitle}</p>
             <p className={styles.lede}>{project.lede}</p>
           </div>
@@ -171,7 +131,7 @@ function CaseStudyPage({ project }) {
 
       <div className={`container ${styles.layout}`}>
         <aside className={styles.toc} aria-label="On this page">
-          <p className={styles.tocLabel}>On this page</p>
+          <p className={styles.tocLabel}>Table of contents</p>
           <ol>
             {project.caseStudy.map((section, index) => (
               <li key={section.id}>
@@ -215,10 +175,13 @@ function CaseStudyPage({ project }) {
                 </ul>
               )}
 
+              {/* Technical diagrams embedded into specific editorial sections */}
               {section.id === "architecture" && <Diagram project={project} />}
 
-              {section.id === "evaluation" && project.evaluation && (
-                <EvaluationTable evaluation={project.evaluation} />
+              {section.id === "lifecycle" && <FennecLifecycleDiagram />}
+
+              {section.id === "benchmarks" && (
+                <SahaBenchmarkChart evaluation={project.evaluation} />
               )}
 
               {section.callout && (
@@ -267,7 +230,7 @@ function CaseStudyPage({ project }) {
             </div>
 
             <div className={styles.contactCta}>
-              <p>Building something with similar constraints?</p>
+              <p>Have an engineering challenge with similar constraints?</p>
               <Link to="/#contact" className={styles.contactLink}>
                 Start a conversation
                 <ArrowUpRight size={15} aria-hidden="true" />
@@ -287,7 +250,28 @@ function CaseStudyPage({ project }) {
 }
 
 CaseStudyPage.propTypes = {
-  project: PropTypes.object.isRequired,
+  project: PropTypes.shape({
+    id: PropTypes.string.isRequired,
+    slug: PropTypes.string.isRequired,
+    route: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
+    headline: PropTypes.string,
+    subtitle: PropTypes.string.isRequired,
+    category: PropTypes.string.isRequired,
+    status: PropTypes.string.isRequired,
+    statusKind: PropTypes.string.isRequired,
+    role: PropTypes.string.isRequired,
+    period: PropTypes.string.isRequired,
+    lede: PropTypes.string.isRequired,
+    metrics: PropTypes.arrayOf(PropTypes.object).isRequired,
+    stack: PropTypes.arrayOf(PropTypes.string).isRequired,
+    links: PropTypes.arrayOf(PropTypes.object).isRequired,
+    caseStudy: PropTypes.arrayOf(PropTypes.object).isRequired,
+    outcomes: PropTypes.arrayOf(PropTypes.string).isRequired,
+    evaluation: PropTypes.object,
+    disclaimer: PropTypes.string,
+    confidentiality: PropTypes.string,
+  }).isRequired,
 };
 
 export default CaseStudyPage;

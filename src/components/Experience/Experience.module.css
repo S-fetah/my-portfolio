@@ -211,11 +211,59 @@
   text-transform: uppercase;
 }
 
-.roleBody > p:not(.roleCompany) {
+.roleSummaryText {
   max-width: 65ch;
   margin-top: var(--space-3);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--text-sm);
+  line-height: 1.58;
+}
+
+.roleBullets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roleBullets li {
+  position: relative;
+  max-width: 65ch;
+  padding-left: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+}
+
+.roleBullets li::before {
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 4px;
+  height: 1px;
+  background: var(--accent);
+  content: "";
+}
+
+.roleLinkWrap {
+  margin-top: var(--space-3);
+}
+
+.roleCaseLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--accent);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.roleCaseLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .stack {

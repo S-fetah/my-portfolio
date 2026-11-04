@@ -30,11 +30,15 @@ function About() {
 
             <div className={styles.links}>
               <Link to="/work/fennec-booking" className={styles.textLink}>
-                Read the Fennec case study
+                Fennec production case study
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+              <Link to="/work/saha-mind" className={styles.textLink}>
+                Saha Mind research case study
                 <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
               <Link to="/#contact" className={styles.textLinkMuted}>
-                Talk about a role or project
+                Discuss a role or project
                 <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             </div>

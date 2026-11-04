@@ -1,192 +1,261 @@
 import PropTypes from "prop-types";
 import styles from "./DiagramStyles.module.css";
 
-/* High-level system design of the Saha Mind dissertation project. */
+/* Saha Mind 4-Agent Coordinated Pipeline Architecture
+   Visualizes the specialized LLM agent orchestration, latency budgets,
+   and clinician-in-the-loop oversight from the Master's dissertation. */
 
-function DiagramBox({ x, y, w, h, lines, variant }) {
-  const cx = x + w / 2;
-  const boxClass =
-    variant === "accent"
-      ? styles.boxAccent
-      : variant === "muted"
-        ? styles.boxMuted
-        : styles.box;
+function AgentCard({ x, y, w, h, step, name, model, latency, role, variant = "default" }) {
+  const isAccent = variant === "accent";
+  const cardClass = isAccent ? styles.boxAccent : styles.box;
+
   return (
-    <g>
-      <rect x={x} y={y} width={w} height={h} rx="10" className={boxClass} />
-      {lines.map((line, i) => (
-        <text
-          key={line}
-          x={cx}
-          y={y + (h - (lines.length - 1) * 17) / 2 + 4 + i * 17}
-          textAnchor="middle"
-          className={i === 0 ? styles.boxTitle : styles.boxSub}
-        >
-          {line}
-        </text>
-      ))}
+    <g className={styles.interactiveBox}>
+      <rect x={x} y={y} width={w} height={h} rx="8" className={cardClass} />
+      {/* Step tag */}
+      <rect
+        x={x + 10}
+        y={y + 10}
+        width={56}
+        height={18}
+        rx="3"
+        className={styles.agentTagBox}
+      />
+      <text x={x + 38} y={y + 22} textAnchor="middle" className={styles.agentTagText}>
+        {step}
+      </text>
+
+      {/* Latency budget */}
+      <text x={x + w - 12} y={y + 22} textAnchor="end" className={styles.latencyText}>
+        {latency}
+      </text>
+
+      {/* Agent name */}
+      <text x={x + 12} y={y + 44} className={styles.boxTitle}>
+        {name}
+      </text>
+
+      {/* Model info */}
+      <text x={x + 12} y={y + 60} className={styles.modelText}>
+        {model}
+      </text>
+
+      {/* Role explanation */}
+      <text x={x + 12} y={y + 78} className={styles.boxSub}>
+        {role}
+      </text>
     </g>
   );
 }
 
-function Arrow({ x1, y1, x2, y2 }) {
-  return (
-    <line
-      x1={x1}
-      y1={y1}
-      x2={x2}
-      y2={y2}
-      className={styles.arrow}
-      markerEnd="url(#saha-arrow-head)"
-    />
-  );
-}
-
-DiagramBox.propTypes = {
+AgentCard.propTypes = {
   x: PropTypes.number.isRequired,
   y: PropTypes.number.isRequired,
   w: PropTypes.number.isRequired,
   h: PropTypes.number.isRequired,
-  lines: PropTypes.arrayOf(PropTypes.string).isRequired,
-  variant: PropTypes.oneOf(["accent", "muted"]),
-};
-
-Arrow.propTypes = {
-  x1: PropTypes.number.isRequired,
-  y1: PropTypes.number.isRequired,
-  x2: PropTypes.number.isRequired,
-  y2: PropTypes.number.isRequired,
+  step: PropTypes.string.isRequired,
+  name: PropTypes.string.isRequired,
+  model: PropTypes.string.isRequired,
+  latency: PropTypes.string.isRequired,
+  role: PropTypes.string.isRequired,
+  variant: PropTypes.string,
 };
 
 function SahaMindSystem() {
   return (
     <svg
-      viewBox="0 0 780 425"
+      viewBox="0 0 860 480"
       role="img"
-      aria-labelledby="saha-diagram-title saha-diagram-desc"
+      aria-labelledby="saha-pipeline-title saha-pipeline-desc"
       className={styles.svg}
     >
-      <title id="saha-diagram-title">Saha Mind 4-Agent Architecture</title>
-      <desc id="saha-diagram-desc">
-        A React Native patient app and Next.js clinician dashboard coordinated
-        through a 4-agent LLM pipeline: T5 formatting agent, fine-tuned LLaMA 3.2
-        with RAG therapeutic agent, DistilBERT sentiment analyzer, and quantized
-        Mistral 7B report generator, backed by Supabase.
+      <title id="saha-pipeline-title">Saha Mind 4-Agent Coordinated AI Pipeline</title>
+      <desc id="saha-pipeline-desc">
+        A coordinated multi-agent workflow showing input formatting with T5, empathic dialogue with fine-tuned LLaMA 3.2 and FAISS RAG, sentiment trajectory analysis with DistilBERT, and clinical report generation with quantized Mistral 7B.
       </desc>
+
       <defs>
         <marker
-          id="saha-arrow-head"
+          id="saha-arrow"
           viewBox="0 0 10 10"
           refX="9"
           refY="5"
-          markerWidth="7"
-          markerHeight="7"
+          markerWidth="6"
+          markerHeight="6"
           orient="auto-start-reverse"
         >
-          <path d="M 0 0 L 10 5 L 0 10 z" className={styles.arrowHead} />
+          <path d="M 0 1 L 9 5 L 0 9 z" className={styles.arrowHead} />
         </marker>
       </defs>
 
-      {/* Patient Client */}
-      <DiagramBox
-        x={24}
-        y={24}
-        w={200}
-        h={96}
-        lines={[
-          "Patient Mobile App",
-          "React Native · Mobile",
-          "Mood tracker & AI chat",
-        ]}
-      />
-
-      {/* Clinician Client */}
-      <DiagramBox
-        x={556}
-        y={24}
-        w={200}
-        h={96}
-        lines={[
-          "Clinician Dashboard",
-          "Next.js · Web Portal",
-          "Analytics & report review",
-        ]}
-      />
-
-      {/* 4 Specialized LLM Agents */}
-      <DiagramBox
-        x={250}
-        y={20}
-        w={280}
-        h={52}
-        variant="muted"
-        lines={[
-          "1. Formatting Agent (T5)",
-          "Input cleaning & safety (<0.2s)",
-        ]}
-      />
-      <DiagramBox
-        x={250}
-        y={84}
-        w={280}
-        h={70}
-        variant="accent"
-        lines={[
-          "2. Therapeutic Agent 'Jarvis'",
-          "LLaMA 3.2 + LoRA (<2s)",
-          "RAG: FAISS + MiniLM",
-        ]}
-      />
-      <DiagramBox
-        x={250}
-        y={166}
-        w={280}
-        h={54}
-        variant="accent"
-        lines={[
-          "3. Sentiment Agent (DistilBERT)",
-          "Emotional tone detection (<3s)",
-        ]}
-      />
-      <DiagramBox
-        x={250}
-        y={232}
-        w={280}
-        h={58}
-        variant="muted"
-        lines={[
-          "4. Report Agent (Mistral 7B)",
-          "Clinical report synthesis (<12s)",
-        ]}
-      />
-
-      {/* Pipeline Inter-Agent Flow */}
-      <Arrow x1={224} y1={46} x2={246} y2={46} />
-      <Arrow x1={390} y1={72} x2={390} y2={80} />
-      <Arrow x1={250} y1={105} x2={228} y2={105} />
-      <Arrow x1={390} y1={154} x2={390} y2={162} />
-      <Arrow x1={390} y1={220} x2={390} y2={228} />
-      <Arrow x1={530} y1={261} x2={620} y2={124} />
-
-      {/* Cloud & Persistence */}
-      <Arrow x1={124} y1={120} x2={124} y2={310} />
-      <Arrow x1={656} y1={120} x2={656} y2={310} />
-      <Arrow x1={390} y1={290} x2={390} y2={310} />
-      <DiagramBox
-        x={24}
-        y={314}
-        w={732}
-        h={54}
-        lines={[
-          "Backend Infrastructure & Storage",
-          "Supabase (PostgreSQL & Real-time Sync) + Python FastAPI",
-        ]}
-      />
-
-      {/* Caption */}
-      <text x={390} y={398} textAnchor="middle" className={styles.caption}>
-        Figure: 4-agent collaborative architecture &amp; RAG pipeline (Master&apos;s dissertation, Yahia Farès University).
+      {/* Clients & Interfaces Header */}
+      <text x={30} y={24} className={styles.layerLabel}>
+        Interface Tier &amp; Human-in-the-Loop
       </text>
+
+      {/* Patient Input Client */}
+      <g>
+        <rect x={30} y={34} width={240} height={50} rx="6" className={styles.box} />
+        <text x={42} y={54} className={styles.boxTitle}>
+          Patient Mobile App
+        </text>
+        <text x={42} y={70} className={styles.boxSub}>
+          React Native · Query &amp; Mood Tracking
+        </text>
+      </g>
+
+      {/* Clinician Dashboard */}
+      <g>
+        <rect x={590} y={34} width={240} height={50} rx="6" className={styles.box} />
+        <text x={602} y={54} className={styles.boxTitle}>
+          Clinician Dashboard
+        </text>
+        <text x={602} y={70} className={styles.boxSub}>
+          Next.js · Report Review &amp; Trajectory
+        </text>
+      </g>
+
+      {/* Central Pipeline Frame */}
+      <rect
+        x={30}
+        y={110}
+        width={800}
+        height={265}
+        rx="8"
+        className={styles.containerBox}
+      />
+      <text x={45} y={130} className={styles.containerHeader}>
+        Orchestrated Multi-Agent Pipeline (FastAPI / LangChain)
+      </text>
+
+      {/* Agent 1: Formatting */}
+      <AgentCard
+        x={45}
+        y={145}
+        w={360}
+        h={90}
+        step="AGENT 01"
+        name="Prompt Formatting Agent"
+        model="vennify/t5-base-grammar-correction"
+        latency="< 0.2s"
+        role="Normalizes noisy colloquial queries & injects safety constraints"
+      />
+
+      {/* Flow arrow 1 -> 2 */}
+      <line
+        x1={405}
+        y1={190}
+        x2={440}
+        y2={190}
+        className={styles.arrow}
+        markerEnd="url(#saha-arrow)"
+      />
+
+      {/* Agent 2: Jarvis (Conversational + RAG) */}
+      <AgentCard
+        x={445}
+        y={145}
+        w={370}
+        h={90}
+        step="AGENT 02"
+        name="Therapeutic Agent 'Jarvis'"
+        model="LLaMA 3.2 Instruct + LoRA PEFT"
+        latency="< 2.0s"
+        role="Empathic dialogue grounded via FAISS + 384-dim MiniLM RAG"
+        variant="accent"
+      />
+
+      {/* Flow arrow from Client to Agent 1 */}
+      <line
+        x1={150}
+        y1={84}
+        x2={150}
+        y2={145}
+        className={styles.arrow}
+        markerEnd="url(#saha-arrow)"
+      />
+
+      {/* Flow arrow from Agent 2 back to Patient */}
+      <path
+        d="M 630 145 L 630 104 L 210 104 L 210 84"
+        fill="none"
+        className={styles.arrowDashed}
+        markerEnd="url(#saha-arrow)"
+      />
+      <text x={380} y={100} textAnchor="middle" className={styles.arrowLabel}>
+        Instant Empathic Response (&lt;2s)
+      </text>
+
+      {/* Flow arrows 2 -> 3 and 2 -> 4 */}
+      <line
+        x1={225}
+        y1={235}
+        x2={225}
+        y2={265}
+        className={styles.arrow}
+        markerEnd="url(#saha-arrow)"
+      />
+      <line
+        x1={630}
+        y1={235}
+        x2={630}
+        y2={265}
+        className={styles.arrow}
+        markerEnd="url(#saha-arrow)"
+      />
+
+      {/* Agent 3: Sentiment Analysis */}
+      <AgentCard
+        x={45}
+        y={265}
+        w={360}
+        h={92}
+        step="AGENT 03"
+        name="Sentiment Analysis Agent"
+        model="Fine-tuned DistilBERT"
+        latency="< 3.0s"
+        role="Tracks multi-turn emotional valence & detects distress markers"
+        variant="accent"
+      />
+
+      {/* Agent 4: Medical Report Generator */}
+      <AgentCard
+        x={445}
+        y={265}
+        w={370}
+        h={92}
+        step="AGENT 04"
+        name="Medical Report Generation Agent"
+        model="Quantized Mistral 7B (GGUF / 4-bit)"
+        latency="< 12.0s"
+        role="Synthesizes transcripts & sentiment into DSM-aligned summaries"
+      />
+
+      {/* Flow from Agent 4 to Clinician Dashboard */}
+      <path
+        d="M 815 311 L 840 311 L 840 59 L 830 59"
+        fill="none"
+        className={styles.arrow}
+        markerEnd="url(#saha-arrow)"
+      />
+
+      {/* Bottom Infrastructure */}
+      <g>
+        <rect
+          x={30}
+          y={395}
+          width={800}
+          height={60}
+          rx="6"
+          className={styles.boxMuted}
+        />
+        <text x={45} y={420} className={styles.boxTitle}>
+          Persistence &amp; Real-time Synchronization Tier
+        </text>
+        <text x={45} y={440} className={styles.boxSub}>
+          Supabase (PostgreSQL &amp; Real-time Sync) · Row-Level Security · Google Colab GPU Runtimes via Pyngrok Tunnels
+        </text>
+      </g>
     </svg>
   );
 }

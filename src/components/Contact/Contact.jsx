@@ -1,4 +1,5 @@
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, Download, MapPin } from "lucide-react";
+import resumePdf from "../../assets/Safiddine-Abdelfetah.pdf";
 import { PROFILE, SOCIALS } from "../../data/content";
 import { GitHubIcon, LinkedInIcon, XIcon } from "../common/BrandIcons";
 import Reveal from "../common/Reveal";
@@ -58,8 +59,8 @@ function Contact() {
             </dl>
 
             <div className={styles.socialBlock}>
-              <p className={styles.label}>Elsewhere</p>
-              <ul className={styles.socials} aria-label="Social links">
+              <p className={styles.label}>Elsewhere &amp; Resume</p>
+              <ul className={styles.socials} aria-label="Social links and CV">
                 {SOCIAL_ITEMS.map(({ label, href, icon: Icon }) => (
                   <li key={label}>
                     <a
@@ -73,6 +74,17 @@ function Contact() {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href={resumePdf}
+                    download="Safiddine-Abdelfetah.pdf"
+                    aria-label="Download CV as PDF"
+                    className={styles.cvDownloadBtn}
+                  >
+                    <Download size={17} />
+                    <span>Download CV</span>
+                  </a>
+                </li>
               </ul>
             </div>
           </Reveal>

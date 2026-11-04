@@ -116,6 +116,17 @@
   color: var(--accent);
 }
 
+.cvDownloadBtn {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  font-weight: 700 !important;
+}
+
+.cvDownloadBtn:hover {
+  background: var(--accent-fill) !important;
+  color: var(--accent-on) !important;
+}
+
 .formPanel {
   min-width: 0;
   padding: clamp(20px, 3vw, 32px);

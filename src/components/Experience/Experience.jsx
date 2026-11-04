@@ -21,11 +21,11 @@ function Experience() {
           id="experience-heading"
           title={
             <>
-              Responsibility, not a{" "}
+              Responsibility and impact, not a{" "}
               <em className="displayItalic">job title.</em>
             </>
           }
-          lead="Most recent first: the production platform I lead today, then freelance delivery and an earlier academic build."
+          lead="Direct engineering ownership: production systems lead, applied AI research, and end-to-end client product delivery."
         />
 
         <Reveal>
@@ -33,7 +33,7 @@ function Experience() {
             <div className={styles.flagshipMeta}>
               <p className={styles.current}>
                 <span aria-hidden="true" />
-                Current role
+                Current Production Lead
               </p>
               <h3 className={styles.role}>{flagship.role}</h3>
               <p className={styles.company}>
@@ -53,7 +53,7 @@ function Experience() {
               </dl>
 
               <Link to={flagship.caseStudy} className={styles.caseLink}>
-                Read the full case study
+                Read the production case study
                 <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             </div>
@@ -75,7 +75,7 @@ function Experience() {
 
         <div className={styles.archive}>
           <Reveal>
-            <h3 className={styles.subhead}>Earlier experience</h3>
+            <h3 className={styles.subhead}>Research &amp; earlier roles</h3>
           </Reveal>
 
           <ol className={styles.roles}>
@@ -84,9 +84,26 @@ function Experience() {
                 <li className={styles.roleRow}>
                   <div className={styles.rolePeriod}>{role.period}</div>
                   <div className={styles.roleBody}>
-                    <h4>{role.role}</h4>
-                    <p className={styles.roleCompany}>{role.company}</p>
-                    <p>{role.summary}</p>
+                    <div className={styles.roleHeader}>
+                      <h4>{role.role}</h4>
+                      <p className={styles.roleCompany}>{role.company}</p>
+                    </div>
+                    <p className={styles.roleSummaryText}>{role.summary}</p>
+                    {role.bullets && (
+                      <ul className={styles.roleBullets}>
+                        {role.bullets.map((b) => (
+                          <li key={b.slice(0, 30)}>{b}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {role.caseStudy && (
+                      <div className={styles.roleLinkWrap}>
+                        <Link to={role.caseStudy} className={styles.roleCaseLink}>
+                          Read the research case study
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </Link>
+                      </div>
+                    )}
                     <ul className={styles.stack} aria-label={`Stack for ${role.role}`}>
                       {role.stack.map((item) => (
                         <li key={item}>{item}</li>
@@ -101,7 +118,7 @@ function Experience() {
 
         <div className={styles.education}>
           <Reveal>
-            <h3 className={styles.subhead}>Education</h3>
+            <h3 className={styles.subhead}>Education &amp; Academic Credentials</h3>
           </Reveal>
           <div className={styles.eduGrid}>
             {EDUCATION.map((item, index) => (

@@ -1,211 +1,281 @@
 import PropTypes from "prop-types";
 import styles from "./DiagramStyles.module.css";
 
-/* High-level service integration architecture for Fennec Booking.
-   Sanitized to comply with non-disclosure agreements (NDA):
-   focuses on multi-vertical service aggregation, not proprietary backend internals. */
+/* High-Level Conceptual Service Architecture for Fennec Booking.
+   Presents standard industry-level service layering without exposing
+   proprietary infrastructure, private configurations, or internal setups. */
 
-function DiagramBox({ x, y, w, h, lines, variant }) {
+function Box({ x, y, w, h, title, subtitle, badge, variant = "default" }) {
   const cx = x + w / 2;
   const boxClass =
     variant === "accent"
       ? styles.boxAccent
-      : variant === "muted"
-        ? styles.boxMuted
-        : styles.box;
+      : variant === "highlight"
+        ? styles.boxHighlight
+        : variant === "muted"
+          ? styles.boxMuted
+          : styles.box;
+
   return (
-    <g>
-      <rect x={x} y={y} width={w} height={h} rx="10" className={boxClass} />
-      {lines.map((line, i) => (
+    <g className={styles.interactiveBox}>
+      <rect x={x} y={y} width={w} height={h} rx="8" className={boxClass} />
+      {badge && (
         <text
-          key={line}
-          x={cx}
-          y={y + (h - (lines.length - 1) * 16) / 2 + 4 + i * 16}
-          textAnchor="middle"
-          className={i === 0 ? styles.boxTitle : styles.boxSub}
+          x={x + 12}
+          y={y + 16}
+          className={styles.boxBadge}
         >
-          {line}
+          {badge}
         </text>
-      ))}
+      )}
+      <text
+        x={badge ? cx + 18 : cx}
+        y={y + (subtitle ? 24 : h / 2 + 5)}
+        textAnchor="middle"
+        className={styles.boxTitle}
+      >
+        {title}
+      </text>
+      {subtitle && (
+        <text
+          x={cx}
+          y={y + 42}
+          textAnchor="middle"
+          className={styles.boxSub}
+        >
+          {subtitle}
+        </text>
+      )}
     </g>
   );
 }
 
-function Arrow({ x1, y1, x2, y2 }) {
-  return (
-    <line
-      x1={x1}
-      y1={y1}
-      x2={x2}
-      y2={y2}
-      className={styles.arrow}
-      markerEnd="url(#fennec-arrow-head)"
-    />
-  );
-}
-
-DiagramBox.propTypes = {
+Box.propTypes = {
   x: PropTypes.number.isRequired,
   y: PropTypes.number.isRequired,
   w: PropTypes.number.isRequired,
   h: PropTypes.number.isRequired,
-  lines: PropTypes.arrayOf(PropTypes.string).isRequired,
-  variant: PropTypes.oneOf(["accent", "muted"]),
+  title: PropTypes.string.isRequired,
+  subtitle: PropTypes.string,
+  badge: PropTypes.string,
+  variant: PropTypes.oneOf(["default", "accent", "highlight", "muted"]),
 };
 
-Arrow.propTypes = {
+function ArrowLine({ x1, y1, x2, y2, label, dashed = false }) {
+  const mx = (x1 + x2) / 2;
+  const my = (y1 + y2) / 2;
+  return (
+    <g>
+      <line
+        x1={x1}
+        y1={y1}
+        x2={x2}
+        y2={y2}
+        className={dashed ? styles.arrowDashed : styles.arrow}
+        markerEnd="url(#fennec-concept-arrow)"
+      />
+      {label && (
+        <text
+          x={mx + 6}
+          y={my - 4}
+          className={styles.arrowLabel}
+        >
+          {label}
+        </text>
+      )}
+    </g>
+  );
+}
+
+ArrowLine.propTypes = {
   x1: PropTypes.number.isRequired,
   y1: PropTypes.number.isRequired,
   x2: PropTypes.number.isRequired,
   y2: PropTypes.number.isRequired,
+  label: PropTypes.string,
+  dashed: PropTypes.bool,
 };
 
 function FennecArchitecture() {
   return (
     <svg
-      viewBox="0 0 780 445"
+      viewBox="0 0 860 500"
       role="img"
-      aria-labelledby="fennec-diagram-title fennec-diagram-desc"
+      aria-labelledby="fennec-concept-title fennec-concept-desc"
       className={styles.svg}
     >
-      <title id="fennec-diagram-title">
-        Fennec Booking service integration architecture
+      <title id="fennec-concept-title">
+        Fennec Booking Conceptual Platform Architecture
       </title>
-      <desc id="fennec-diagram-desc">
-        High-level functional architecture showing web and mobile clients connected
-        to a unified travel commerce engine integrating flights, hotels, transfers,
-        eSIMs, e-visas, ferries, and secure payments with instant fulfillment.
+      <desc id="fennec-concept-desc">
+        Conceptual service-oriented architecture showing web and mobile clients connected to a Node.js and NestJS backend API, coordinating business logic, multi-payment gateways, and third-party travel supplier integrations.
       </desc>
+
       <defs>
         <marker
-          id="fennec-arrow-head"
+          id="fennec-concept-arrow"
           viewBox="0 0 10 10"
           refX="9"
           refY="5"
-          markerWidth="7"
-          markerHeight="7"
+          markerWidth="6"
+          markerHeight="6"
           orient="auto-start-reverse"
         >
-          <path d="M 0 0 L 10 5 L 0 10 z" className={styles.arrowHead} />
+          <path d="M 0 1 L 9 5 L 0 9 z" className={styles.arrowHead} />
         </marker>
       </defs>
 
-      {/* Clients */}
-      <DiagramBox
-        x={90}
-        y={20}
-        w={280}
-        h={56}
-        lines={["Web Application", "Customer portal & booking"]}
-      />
-      <DiagramBox
-        x={410}
-        y={20}
-        w={280}
-        h={56}
-        lines={["Mobile Application", "iOS & Android clients"]}
-      />
-      <Arrow x1={230} y1={76} x2={230} y2={108} />
-      <Arrow x1={550} y1={76} x2={550} y2={108} />
-
-      {/* Unified Platform Engine */}
-      <DiagramBox
-        x={90}
-        y={110}
-        w={600}
-        h={62}
-        variant="accent"
-        lines={[
-          "Unified Travel Platform & Integration Engine",
-          "Single API layer · Real-time search & pricing validation",
-        ]}
-      />
-
-      {/* Integrated Verticals */}
-      <text x={90} y={198} className={styles.groupLabel}>
-        Integrated Travel Verticals &amp; Services
+      {/* Layer 1: Client Applications */}
+      <text x={30} y={28} className={styles.layerLabel}>
+        Client Tier (Web &amp; Mobile)
       </text>
 
-      <Arrow x1={180} y1={172} x2={180} y2={208} />
-      <Arrow x1={390} y1={172} x2={390} y2={208} />
-      <Arrow x1={600} y1={172} x2={600} y2={208} />
-
-      {/* Vertical Grid Row 1 */}
-      <DiagramBox
-        x={90}
-        y={212}
-        w={186}
-        h={54}
-        lines={["Flights", "Airline inventory"]}
+      <Box
+        x={30}
+        y={40}
+        w={385}
+        h={56}
+        title="Web Client Application"
+        subtitle="Customer portal &amp; search exploration"
+        badge="WEB"
       />
-      <DiagramBox
-        x={296}
-        y={212}
-        w={188}
-        h={54}
-        lines={["Hotels", "Worldwide stays"]}
-      />
-      <DiagramBox
-        x={504}
-        y={212}
-        w={186}
-        h={54}
-        lines={["Transfers", "Airport & city rides"]}
+      <Box
+        x={445}
+        y={40}
+        w={385}
+        h={56}
+        title="Mobile Client Application"
+        subtitle="iOS &amp; Android booking experience"
+        badge="MOBILE"
       />
 
-      {/* Vertical Grid Row 2 */}
-      <DiagramBox
-        x={90}
-        y={278}
-        w={186}
-        h={54}
-        lines={["eSIMs", "Global data packs"]}
-      />
-      <DiagramBox
-        x={296}
-        y={278}
-        w={188}
-        h={54}
-        lines={["E-Visas", "Digital applications"]}
-      />
-      <DiagramBox
-        x={504}
-        y={278}
-        w={186}
-        h={54}
-        lines={["Ferries & Packages", "Maritime & bundles"]}
+      <ArrowLine x1={222} y1={96} x2={222} y2={126} label="HTTPS / REST" />
+      <ArrowLine x1={637} y1={96} x2={637} y2={126} label="Secure Session API" />
+
+      {/* Layer 2: Core Platform API (Node.js & NestJS) */}
+      <Box
+        x={30}
+        y={126}
+        w={800}
+        h={58}
+        variant="accent"
+        title="Backend API Layer (Node.js &amp; NestJS)"
+        subtitle="Authentication Guards · Request Validation · Rate Limiting · Route Orchestration"
       />
 
-      {/* Bottom Fulfillment & Payments */}
-      <Arrow x1={235} y1={332} x2={235} y2={350} />
-      <Arrow x1={545} y1={332} x2={545} y2={350} />
+      <ArrowLine x1={430} y1={184} x2={430} y2={214} label="Validated Context" />
 
-      <DiagramBox
-        x={90}
-        y={352}
-        w={290}
+      {/* Layer 3: Core Application & Workflow Services */}
+      <g>
+        <rect
+          x={30}
+          y={214}
+          width={800}
+          height={68}
+          rx="8"
+          className={styles.containerBox}
+        />
+        <text x={45} y={235} className={styles.containerHeader}>
+          Core Application &amp; Workflow Services
+        </text>
+        <Box
+          x={45}
+          y={242}
+          w={235}
+          h={32}
+          title="Search &amp; Pricing Engine"
+          subtitle=""
+          variant="highlight"
+        />
+        <Box
+          x={295}
+          y={242}
+          w={250}
+          h={32}
+          title="Custom Booking Workflow"
+          subtitle=""
+          variant="highlight"
+        />
+        <Box
+          x={560}
+          y={242}
+          w={255}
+          h={32}
+          title="User &amp; Wallet Ledgers"
+          subtitle=""
+          variant="highlight"
+        />
+      </g>
+
+      <ArrowLine x1={162} y1={282} x2={162} y2={314} />
+      <ArrowLine x1={430} y1={282} x2={430} y2={314} />
+      <ArrowLine x1={698} y1={282} x2={698} y2={314} />
+
+      {/* Layer 4: External Integrations & Adapters */}
+      <text x={30} y={308} className={styles.layerLabel}>
+        External Service Integrations (Standardized Adapters)
+      </text>
+
+      <Box
+        x={30}
+        y={316}
+        w={255}
+        h={52}
+        title="Third-Party Flight APIs"
+        subtitle="Airline inventory &amp; quotes"
+      />
+      <Box
+        x={302}
+        y={316}
+        w={255}
+        h={52}
+        title="Third-Party Hotel APIs"
+        subtitle="Stays &amp; availability holds"
+      />
+      <Box
+        x={575}
+        y={316}
+        w={255}
+        h={52}
+        title="Transport &amp; Travel APIs"
+        subtitle="Transfers, tours &amp; travel services"
+      />
+
+      <ArrowLine x1={157} y1={368} x2={157} y2={406} />
+      <ArrowLine x1={430} y1={368} x2={430} y2={406} />
+      <ArrowLine x1={702} y1={368} x2={702} y2={406} />
+
+      {/* Layer 5: Multi-Payment & Workflow Fulfillment */}
+      <Box
+        x={30}
+        y={406}
+        w={255}
         h={52}
         variant="muted"
-        lines={[
-          "Secure Payments",
-          "Gateways & reconciliation",
-        ]}
+        title="Multi-Payment Gateways"
+        subtitle="Card &amp; digital payment processing"
       />
-      <DiagramBox
-        x={400}
-        y={352}
-        w={290}
+      <Box
+        x={302}
+        y={406}
+        w={255}
         h={52}
         variant="muted"
-        lines={[
-          "Instant Fulfillment",
-          "Vouchers & notifications",
-        ]}
+        title="Data Persistence &amp; Caching"
+        subtitle="Relational data store &amp; fast caching"
+      />
+      <Box
+        x={575}
+        y={406}
+        w={255}
+        h={52}
+        variant="muted"
+        title="Async Task Fulfillment"
+        subtitle="Order completion &amp; notifications"
       />
 
-      {/* Caption */}
-      <text x={390} y={430} textAnchor="middle" className={styles.caption}>
-        Figure: Multi-vertical travel service integration architecture (sanitized per NDA).
+      <text x={430} y={485} textAnchor="middle" className={styles.caption}>
+        Conceptual representation of multi-provider travel architecture and workflow design.
       </text>
     </svg>
   );

@@ -1,9 +1,9 @@
-/* Shared styles for hand-drawn technical diagrams (inline SVG, theme-aware). */
+/* Shared styles for technical diagrams, architecture schematics & data visualizations.
+   Theme-aware, SVG & CSS tokens, accessible high-contrast rendering. */
 
 .svg {
   display: block;
   width: 100%;
-  min-width: 600px;
   max-width: 100%;
   height: auto;
   margin: 0 auto;
@@ -12,10 +12,17 @@
   -webkit-font-smoothing: antialiased;
 }
 
+/* Min-width applies ONLY when placed inside a horizontal scroll container */
+:global(.diagramScroll) .svg,
+.diagramScroll .svg {
+  min-width: 640px;
+}
+
 .box {
   fill: var(--surface);
   stroke: var(--border);
   stroke-width: 1;
+  transition: stroke var(--transition-fast), fill var(--transition-fast);
 }
 
 .boxAccent {
@@ -24,11 +31,40 @@
   stroke-width: 1.25;
 }
 
+.boxHighlight {
+  fill: var(--surface-2);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
 .boxMuted {
   fill: var(--surface-2);
   stroke: var(--border);
   stroke-width: 1;
-  stroke-dasharray: 6 4;
+  stroke-dasharray: 4 4;
+}
+
+.containerBox {
+  fill: var(--surface-2);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.containerHeader {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.interactiveBox {
+  transition: transform var(--transition-fast);
+}
+
+.interactiveBox:hover .box {
+  stroke: var(--accent);
 }
 
 .boxTitle {
@@ -46,6 +82,23 @@
   fill: var(--text-muted);
 }
 
+.boxBadge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  fill: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+.layerLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
 .groupLabel {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -61,19 +114,443 @@
   fill: none;
 }
 
+.arrowDashed {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  fill: none;
+}
+
 .arrowHead {
   fill: var(--text-muted);
 }
 
 .arrowLabel {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   fill: var(--text-muted);
 }
 
 .caption {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 11px;
   fill: var(--text-muted);
   opacity: 0.85;
+}
+
+/* Agent Pipeline details */
+.agentTagBox {
+  fill: var(--surface-3);
+}
+
+.agentTagText {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  fill: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+.latencyText {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--success);
+}
+
+.modelText {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  fill: var(--accent);
+}
+
+/* Lifecycle State Machine Component ----------------------------------- */
+.lifecycleWrapper {
+  margin: var(--space-6) 0 0;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.lifecycleHeader {
+  margin-bottom: var(--space-6);
+}
+
+.lifecycleKicker {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+
+.lifecycleTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.lifecycleSteps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lifecycleStep {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.stepIndicator {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.stepNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.stepConnector {
+  flex: 1;
+  height: 1px;
+  margin-left: var(--space-2);
+  background: var(--border);
+}
+
+.stepContent {
+  flex: 1;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.stepTag {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.stepName {
+  margin: 0 0 var(--space-1);
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.stepDesc {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.lifecycleFooter {
+  margin-top: var(--space-5);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.lifecycleNote {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+/* Empirical Benchmark Visualizer -------------------------------------- */
+.benchmarkSection {
+  margin-top: var(--space-6);
+  padding: clamp(20px, 3.5vw, 36px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.benchmarkHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.benchmarkTitle {
+  margin: var(--space-1) 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.benchmarkSubtitle {
+  max-width: 62ch;
+  margin: var(--space-1) 0 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.dotAccent {
+  background: var(--accent);
+}
+
+.dotMuted {
+  background: var(--border-strong);
+}
+
+.chartGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.metricCard {
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.metricHeader {
+  margin-bottom: var(--space-3);
+}
+
+.metricTitle {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.metricDesc {
+  margin: var(--space-1) 0 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.barsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.barRow {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.barLabelGroup {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11px;
+}
+
+.modelName {
+  color: var(--text-muted);
+}
+
+.modelNameHighlight {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.score {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  font-size: 10.5px;
+}
+
+.scoreHighlight {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.barTrack {
+  height: 7px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.barFillAccent {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: width 0.6s var(--ease-out);
+}
+
+.barFillMuted {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--border-strong);
+  transition: width 0.6s var(--ease-out);
+}
+
+.leaderBadge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.benchmarkFootnote {
+  margin-top: var(--space-4);
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Table styling within benchmark */
+.tableWrap {
+  margin-top: var(--space-4);
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-xs);
+  text-align: left;
+}
+
+.table caption {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.table thead th {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.table tbody th {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.table td {
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.highlight {
+  color: var(--accent) !important;
+  font-weight: 700 !important;
+  background: var(--accent-soft);
+}
+
+/* Technical Visual Card (Selected Projects) -------------------------- */
+.techVisualCard {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.techVisualHeader {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.techVisualTag {
+  display: block;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.techVisualTitle {
+  margin: 3px 0 0;
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.techSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: var(--space-3);
+  background: var(--surface);
 }
