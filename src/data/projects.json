@@ -190,10 +190,10 @@
           }
         ],
         "result": [
-          "It can browse, work with files, create PDFs, manage development servers and hold a voice conversation. I audited its security, then fixed the main findings and added regression tests for them."
+          "It can browse, work with files, write PDF reports with sources, manage development servers and hold a voice conversation. I audited its security, then fixed the main findings and added regression tests for them. All 258 automated tests pass."
         ],
         "limits": [
-          "Jarvis is a personal pre-alpha project for Windows. Part of the automated test suite currently fails and needs repair before a release."
+          "Jarvis is a personal pre-alpha project for Windows. It has not been released. The screenshots show a demo conversation."
         ]
       }
     },
@@ -298,12 +298,13 @@
       "kind": "product",
       "period": {
         "start": "2026-01",
-        "end": "2026-08"
+        "end": "2026-12"
       },
       "status": "in-development",
-      "summary": "Backend that lets travel agencies run a templated website with plan-based limits and their own bookings.",
-      "role": "Backend developer",
+      "summary": "Travel agencies get their own website, in French and Arabic, and a dashboard for offers and booking requests. One app serves two designs.",
+      "role": "Full-stack developer",
       "contributions": [
+        "React website with two designs, right-to-left Arabic and an agency dashboard",
         "Agency-scoped sections and bookings with staff roles and sessions",
         "Subscription plans that limit offers, template switches and section reordering",
         "Redis caching with ETag support for public website content"
@@ -311,13 +312,21 @@
       "stack": [
         "NestJS",
         "TypeScript",
+        "React",
         "Prisma",
         "PostgreSQL",
         "Redis",
         "Vercel"
       ],
-      "links": [],
-      "confidential": false
+      "links": [
+        {
+          "label": "Live demo",
+          "url": "https://professional-template-dun.vercel.app"
+        }
+      ],
+      "confidential": false,
+      "image": "makseb",
+      "imageAlt": "Makseb Travel demo agency website with a mountain photo and destinations"
     },
     {
       "id": "algeria-doctors",

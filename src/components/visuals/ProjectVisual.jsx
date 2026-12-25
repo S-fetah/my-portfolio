@@ -9,7 +9,7 @@ const SCREENS = {
   },
   jarvis: {
     image: "jarvis",
-    alt: "Jarvis chat window explaining which actions need approval",
+    alt: "Jarvis chat listing three large folders and which ones are safe to delete, before asking for approval",
   },
 };
 

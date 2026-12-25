@@ -22,6 +22,30 @@ Section.propTypes = {
   children: PropTypes.node.isRequired,
 };
 
+/* Extra screenshots, shown after "My part". */
+const FIGURES = {
+  locaplus: [
+    {
+      image: "locaplusReservations",
+      caption: "The reservation list an agency works from. Demo data.",
+      alt: "LocaPlus reservation list with vehicle, period, status and amount, using demo data",
+    },
+    {
+      image: "locaplusOperator",
+      caption:
+        "The separate dashboard for running the platform: payments, renewals and agencies to call. All agencies and amounts are invented.",
+      alt: "LocaPlus operator dashboard with monthly payments, a to-do list and upcoming renewals, using demo data",
+    },
+  ],
+  jarvis: [
+    {
+      image: "jarvisApproval",
+      caption: "The next step: Jarvis stops and shows the exact command. Nothing runs until I approve it. Demo conversation.",
+      alt: "Jarvis paused on an approval window that shows the exact delete command, with Deny and Approve buttons",
+    },
+  ],
+};
+
 const paragraphs = (items) => items.map((text) => <p key={text}>{text}</p>);
 
 function CaseStudyPage({ project }) {
@@ -80,16 +104,16 @@ function CaseStudyPage({ project }) {
         </ul>
       </Section>
 
-      {project.visual === "locaplus" && (
-        <figure className={`spine ${styles.section} ${styles.figure}`}>
-          <figcaption>The reservation list, with demo data.</figcaption>
+      {FIGURES[project.visual]?.map((figure) => (
+        <figure key={figure.image} className={`spine ${styles.section} ${styles.figure}`}>
+          <figcaption>{figure.caption}</figcaption>
           <SmartImage
-            image="locaplusReservations"
-            alt="LocaPlus reservation list with vehicle, period, status and amount, using demo data"
+            image={figure.image}
+            alt={figure.alt}
             sizes="(min-width: 960px) 840px, 92vw"
           />
         </figure>
-      )}
+      ))}
 
       {decisions.length > 0 && (
         <Section title="Key decisions">
