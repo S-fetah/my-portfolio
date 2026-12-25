@@ -1,19 +1,20 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { FEATURED_PROJECTS, PROFILE, PRODUCTION_URL, SITE, SOCIALS } from "../src/data/content.js";
+import {
+  EXPERIENCE,
+  FLAGSHIP_PROJECTS,
+  PROFILE,
+  SELECTED_PROJECTS,
+  SITE,
+  SKILLS,
+  SOCIALS,
+} from "../src/data/content.js";
+import { getMetaForPath, SITE_URL } from "../src/lib/seo.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
 const PUBLIC = path.join(ROOT, "public");
-
-// Ensure production domain is always used in production builds, preventing staging/preview domain leak into canonicals or sitemap
-const configuredUrl =
-  process.env.VITE_SITE_URL && !process.env.VITE_SITE_URL.includes("vercel.app")
-    ? process.env.VITE_SITE_URL
-    : PRODUCTION_URL || SITE.url;
-
-const SITE_URL = configuredUrl.replace(/\/+$/, "");
 
 if (SITE_URL.includes("vercel.app")) {
   throw new Error(`CRITICAL SEO ERROR: SITE_URL cannot be a vercel.app domain! Detected: ${SITE_URL}`);
@@ -27,93 +28,6 @@ const escapeHtml = (value) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-
-const personSchema = {
-  "@type": "Person",
-  "@id": `${SITE_URL}/#person`,
-  name: PROFILE.name,
-  givenName: PROFILE.firstName,
-  familyName: PROFILE.lastName,
-  jobTitle: [PROFILE.title, PROFILE.secondaryTitle],
-  url: `${SITE_URL}/`,
-  image: `${SITE_URL}/og/home.png`,
-  description: SITE.description,
-  email: `mailto:${PROFILE.email}`,
-  telephone: PROFILE.phone,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Médéa",
-    addressCountry: "DZ",
-  },
-  knowsLanguage: ["Arabic", "French", "English"],
-  knowsAbout: [
-    "Node.js",
-    "TypeScript",
-    "Backend Architecture",
-    "REST APIs",
-    "API Development",
-    "PostgreSQL",
-    "Redis",
-    "Docker",
-    "React",
-    "Full-Stack Development",
-  ],
-  worksFor: { "@type": "Organization", name: "Fennec Booking" },
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Yahia Farès University of Médéa",
-  },
-  sameAs: [SOCIALS.linkedin, SOCIALS.github, SOCIALS.twitter],
-};
-
-function homeSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      personSchema,
-      {
-        "@type": "ProfilePage",
-        "@id": `${SITE_URL}/#profilepage`,
-        url: `${SITE_URL}/`,
-        name: `${PROFILE.name} | ${PROFILE.title} & ${PROFILE.secondaryTitle}`,
-        isPartOf: { "@id": `${SITE_URL}/#website` },
-        mainEntity: { "@id": `${SITE_URL}/#person` },
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        url: `${SITE_URL}/`,
-        name: `${PROFILE.name} — Portfolio`,
-        description: SITE.description,
-        publisher: { "@id": `${SITE_URL}/#person` },
-        inLanguage: "en",
-      },
-    ],
-  };
-}
-
-function caseSchema(project) {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      personSchema,
-      {
-        "@type": "CreativeWork",
-        "@id": `${SITE_URL}${project.route}#case-study`,
-        name: project.title,
-        headline: project.subtitle,
-        description: project.metaDescription,
-        url: `${SITE_URL}${project.route}`,
-        image: `${SITE_URL}${project.ogImage}`,
-        author: { "@id": `${SITE_URL}/#person` },
-        creator: { "@id": `${SITE_URL}/#person` },
-        keywords: project.stack.join(", "),
-        genre: project.category,
-        inLanguage: "en",
-      },
-    ],
-  };
-}
 
 function setMeta(html, attribute, key, value) {
   const pattern = new RegExp(
@@ -158,7 +72,7 @@ function applyMeta(html, meta) {
   );
   output = setMeta(output, "name", "description", meta.description);
   output = setMeta(output, "name", "author", PROFILE.name);
-  output = setMeta(output, "name", "robots", meta.robots ?? "index, follow");
+  output = setMeta(output, "name", "robots", meta.noindex ? "noindex, nofollow" : "index, follow");
   output = setCanonical(output, meta.canonical);
   output = setMeta(output, "property", "og:type", meta.type);
   output = setMeta(output, "property", "og:site_name", PROFILE.name);
@@ -176,7 +90,7 @@ function applyMeta(html, meta) {
   output = setMeta(output, "name", "twitter:description", meta.description);
   output = setMeta(output, "name", "twitter:image", meta.image);
   output = setMeta(output, "name", "twitter:image:alt", meta.imageAlt);
-  output = setSchema(output, meta.schema);
+  output = setSchema(output, meta.jsonLd);
   if (meta.noscript) {
     output = setNoscript(output, meta.noscript);
   }
@@ -191,102 +105,88 @@ async function writeRoute(route, html) {
   await writeFile(path.join(DIST, `${clean}.html`), html, "utf8");
 }
 
-function generateCaseStudyNoscript(project) {
-  return `        <div style="max-width: 760px; margin: 3rem auto; padding: 0 1.5rem; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #0D1117;">
-          <header style="margin-bottom: 2rem;">
-            <p style="font-family: monospace; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #0969DA; font-weight: 600; margin-bottom: 0.5rem;"><a href="/" style="color: #0969DA; text-decoration: none;">&larr; Back to Abdelfetah Safiddine Portfolio</a></p>
-            <h1 style="font-size: 2.5rem; line-height: 1.15; margin: 0.5rem 0 0.5rem 0; font-weight: 700;">${escapeHtml(project.title)} — ${escapeHtml(project.subtitle)}</h1>
-            <p style="font-family: monospace; font-size: 0.9rem; color: #484F58;">${escapeHtml(project.category)} · ${escapeHtml(project.period)} · ${escapeHtml(project.role)}</p>
-            <p style="font-size: 1.15rem; color: #0D1117; margin: 1rem 0;">${escapeHtml(project.description)}</p>
-          </header>
+/* Readable content for visitors and crawlers without JavaScript. */
+const p = (text) => `<p>${escapeHtml(text)}</p>`;
+const list = (items) => `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+const wrap = (html) =>
+  `<div style="max-width:42rem;margin:3rem auto;padding:0 1.25rem">${html}</div>`;
 
-          <section style="margin-bottom: 2rem;">
-            <h2 style="font-size: 1.4rem; border-bottom: 1px solid #D0D7DE; padding-bottom: 0.4rem;">Key Outcomes</h2>
-            <ul style="padding-left: 1.25rem;">
-              ${project.outcomes.map((item) => `<li>${escapeHtml(item)}</li>`).join("\n              ")}
-            </ul>
-          </section>
+function homeNoscript() {
+  return wrap(`
+<h1>${escapeHtml(PROFILE.name)}</h1>
+${p(SITE.description)}
+<h2>Work</h2>
+${FLAGSHIP_PROJECTS.map((item) => `<h3><a href="${item.route}">${escapeHtml(item.title)}</a></h3>${p(item.summary)}`).join("\n")}
+${SELECTED_PROJECTS.map((item) => `<h3>${escapeHtml(item.title)}</h3>${p(item.summary)}`).join("\n")}
+<h2>Experience and education</h2>
+${EXPERIENCE.map((item) => `<h3>${escapeHtml(item.title)}</h3>${p(item.period)}${p(item.summary)}${list(item.points)}`).join("\n")}
+<h2>Skills</h2>
+${list(SKILLS.map((skill) => `${skill.area}: ${skill.items}`))}
+<h2>Contact</h2>
+<p><a href="mailto:${PROFILE.email}">${PROFILE.email}</a>, <a href="${SOCIALS.linkedin}">LinkedIn</a>, <a href="${SOCIALS.github}">GitHub</a></p>`);
+}
 
-          <section style="margin-bottom: 2rem;">
-            <h2 style="font-size: 1.4rem; border-bottom: 1px solid #D0D7DE; padding-bottom: 0.4rem;">Tech Stack</h2>
-            <p>${escapeHtml(project.stack.join(" · "))}</p>
-          </section>
-
-          ${project.caseStudy
-            .map(
-              (section) => `
-          <section style="margin-bottom: 1.75rem;">
-            <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">${escapeHtml(section.heading)}</h3>
-            ${(section.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("\n            ")}
-            ${
-              section.bullets
-                ? `<ul style="padding-left: 1.25rem;">\n              ${section.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("\n              ")}\n            </ul>`
-                : ""
-            }
-          </section>`
-            )
-            .join("\n")}
-
-          <footer style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #D0D7DE;">
-            <p><a href="/" style="color: #0969DA; font-weight: 600;">&larr; Return to Abdelfetah Safiddine Official Portfolio</a></p>
-          </footer>
-        </div>`;
+function caseStudyNoscript(project) {
+  const { problem, decisions, result, limits } = project.caseStudy;
+  return wrap(`
+<p><a href="/">${escapeHtml(PROFILE.name)}</a></p>
+<h1>${escapeHtml(project.title)}</h1>
+${p(project.headline)}
+${p(`${project.role}. ${project.statusLabel}, ${project.periodLabel}.`)}
+${p(`Built with ${project.stack.join(", ")}.`)}
+<h2>${project.confidential ? "The product" : "The problem"}</h2>
+${problem.map(p).join("")}
+<h2>My part</h2>
+${list(project.contributions)}
+${decisions.length ? "<h2>Key decisions</h2>" : ""}
+${decisions.map((item) => `<h3>${escapeHtml(item.title)}</h3>${p(item.body)}`).join("")}
+<h2>Where it stands</h2>
+${result.map(p).join("")}
+<h2>${project.confidential ? "What I keep private" : "Limits"}</h2>
+${limits.map(p).join("")}`);
 }
 
 async function main() {
   const base = await readFile(path.join(DIST, "index.html"), "utf8");
 
-  const homeHtml = applyMeta(base, {
-    title: `${PROFILE.name} | ${PROFILE.title} & ${PROFILE.secondaryTitle}`,
-    description: SITE.description,
-    canonical: `${SITE_URL}/`,
-    image: `${SITE_URL}${SITE.ogImage}`,
-    imageAlt: `${PROFILE.name} — ${PROFILE.roleLine}`,
-    type: "website",
-    schema: homeSchema(),
-  });
-  await writeFile(path.join(DIST, "index.html"), homeHtml, "utf8");
+  await writeFile(
+    path.join(DIST, "index.html"),
+    applyMeta(base, { ...getMetaForPath("/"), noscript: homeNoscript() }),
+    "utf8"
+  );
 
-  for (const project of FEATURED_PROJECTS) {
-    const html = applyMeta(base, {
-      title: `${project.metaTitle} — ${PROFILE.name}`,
-      description: project.metaDescription,
-      canonical: `${SITE_URL}${project.route}`,
-      image: `${SITE_URL}${project.ogImage}`,
-      imageAlt: `${project.title} — case study by ${PROFILE.name}`,
-      type: "article",
-      schema: caseSchema(project),
-      noscript: generateCaseStudyNoscript(project),
-    });
-    await writeRoute(project.route, html);
+  for (const project of FLAGSHIP_PROJECTS) {
+    await writeRoute(
+      project.route,
+      applyMeta(base, {
+        ...getMetaForPath(project.route),
+        noscript: caseStudyNoscript(project),
+      })
+    );
     console.log(`static route: ${project.route}/index.html`);
   }
 
-  const notFoundHtml = applyMeta(base, {
-    title: `Page not found — ${PROFILE.name}`,
-    description:
-      "The requested page does not exist. Explore selected work and case studies instead.",
-    canonical: `${SITE_URL}/404`,
-    image: `${SITE_URL}${SITE.ogImage}`,
-    imageAlt: `${PROFILE.name} — portfolio`,
-    type: "website",
-    robots: "noindex, nofollow",
-    schema: {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      name: "Page not found",
-      isPartOf: { "@id": `${SITE_URL}/#website` },
-    },
-    noscript: `        <div style="max-width: 600px; margin: 4rem auto; padding: 0 1.5rem; font-family: system-ui, sans-serif;">
-          <h1>Page Not Found</h1>
-          <p>The requested page does not exist. Please return to the <a href="/" style="color: #0969DA;">Abdelfetah Safiddine homepage</a>.</p>
-        </div>`,
-  });
-  await writeFile(path.join(DIST, "404.html"), notFoundHtml, "utf8");
+  await writeFile(
+    path.join(DIST, "404.html"),
+    applyMeta(base, {
+      ...getMetaForPath("/"),
+      title: `Page not found | ${PROFILE.name}`,
+      description: "This page does not exist.",
+      canonical: `${SITE_URL}/404`,
+      noindex: true,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: "Page not found",
+      },
+      noscript: wrap(`<h1>Page not found</h1><p><a href="/">Go to the home page</a></p>`),
+    }),
+    "utf8"
+  );
 
   const urls = [
     { loc: `${SITE_URL}/`, priority: "1.0", changefreq: "weekly" },
-    ...FEATURED_PROJECTS.map((project) => ({
+    ...FLAGSHIP_PROJECTS.map((project) => ({
       loc: `${SITE_URL}${project.route}`,
       priority: "0.8",
       changefreq: "monthly",

@@ -1,11 +1,11 @@
 {
-  "name": "Abdelfetah Safiddine | Backend Lead Developer & Full-Stack Engineer",
+  "name": "Abdelfetah Safiddine",
   "short_name": "A. Safiddine",
-  "description": "Abdelfetah Safiddine is a Backend Lead Developer and Full-Stack Engineer specializing in Node.js, TypeScript, API architecture, and modern web applications.",
+  "description": "Portfolio of Abdelfetah Safiddine, full-stack developer focused on the backend.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#F7F7F4",
-  "theme_color": "#F7F7F4",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -1,4 +1,4 @@
-import { CASE_STUDY_ROUTES } from "../data/content";
+import { FLAGSHIP_PROJECTS } from "../data/content";
 
 export function resolveRoute(pathname) {
   const normalized =
@@ -6,7 +6,7 @@ export function resolveRoute(pathname) {
 
   if (normalized === "/") return { type: "home" };
 
-  const project = CASE_STUDY_ROUTES[normalized];
+  const project = FLAGSHIP_PROJECTS.find((item) => item.route === normalized);
   if (project) return { type: "caseStudy", project };
 
   return { type: "notFound" };

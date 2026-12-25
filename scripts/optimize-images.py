@@ -21,16 +21,12 @@ OUTPUT = SOURCE / "images"
 # key, source file, widths, quality (webp, avif)
 IMAGES = [
     ("profile", "profile.jpg", (480, 800), (82, 56)),
-    ("fmdStore", "fmdStore.png", (480, 800), (82, 54)),
-    ("library", "Library.png", (480, 880), (82, 54)),
-    ("printerLibrary", "printerLibrary.png", (480, 960), (82, 54)),
-    ("driver", "Driver.png", (320, 499), (82, 56)),
-    ("fennecMobile", "fennecMobile.jpg", (480, 960), (82, 56)),
-    ("medicare", "medicare.jpg", (480, 960), (82, 56)),
-    ("makseb", "makseb.jpg", (480, 960), (82, 56)),
-    ("autoImport", "autoImport.jpg", (480, 960), (82, 56)),
-    ("travelLeads", "travelLeads.jpg", (480, 960), (82, 56)),
-    ("offlineMaps", "offlineMaps.jpg", (480, 960), (82, 56)),
+    ("locaplusDashboard", "shots/locaplusDashboard.png", (640, 1280, 2000), (84, 60)),
+    ("locaplusReservations", "shots/locaplusReservations.png", (640, 1280, 2000), (84, 60)),
+    ("jarvis", "shots/jarvis.png", (640, 1200), (84, 60)),
+    ("doctors", "shots/doctors.png", (640, 1280), (82, 56)),
+    ("easypharm", "shots/easypharm.png", (640, 1280), (82, 56)),
+    ("dzAutoimport", "shots/dzAutoimport.png", (640, 1280), (82, 56)),
 ]
 
 

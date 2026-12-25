@@ -1,0 +1,601 @@
+{
+  "$comment": "Source of truth for projects shown on the site. This file is public. tier: flagship = case study page; selected and compact = lists; excluded = not shown. Employer work: describe the public product and the role only.",
+  "updated": "2026-12-25",
+  "projects": [
+    {
+      "id": "fennec-booking",
+      "title": "Fennec Booking",
+      "tier": "flagship",
+      "kind": "employment",
+      "period": {
+        "start": "2025-10",
+        "end": null
+      },
+      "status": "production",
+      "summary": "Travel platform for the Algerian market, on web and mobile.",
+      "role": "Full-stack developer in a team, backend-focused",
+      "contributions": [
+        "Backend features for travel booking and customer accounts",
+        "Customer support features",
+        "Work on the web and mobile apps, from new features to releases"
+      ],
+      "stack": [
+        "Node.js",
+        "TypeScript",
+        "PostgreSQL",
+        "React",
+        "React Native"
+      ],
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://fennecbooking.com"
+        }
+      ],
+      "confidential": true,
+      "slug": "fennec-booking",
+      "visual": "fennec",
+      "headline": "A travel platform for the Algerian market",
+      "metaTitle": "Fennec Booking case study",
+      "metaDescription": "Abdelfetah Safiddine is a full-stack developer on Fennec Booking, a travel platform for the Algerian market on web and mobile.",
+      "caseStudy": {
+        "problem": [
+          "Fennec Booking lets customers in Algeria book flights, hotels, ferries and other travel services in one place.",
+          "People trust it with their trips and their money, so it has to be reliable and clear at every step."
+        ],
+        "decisions": [],
+        "result": [
+          "I joined in October 2025 and still work on the product."
+        ],
+        "limits": [
+          "This is a company product built by a team. I keep its technical design, partners and business details private, so this page describes only my role. My own projects show how I design and build systems in detail."
+        ]
+      },
+      "products": [
+        "Flights",
+        "Hotels",
+        "Ferries",
+        "Transfers",
+        "Packages",
+        "E-visas",
+        "eSIMs",
+        "Top-ups"
+      ]
+    },
+    {
+      "id": "locaplus",
+      "title": "LocaPlus",
+      "tier": "flagship",
+      "kind": "product",
+      "period": {
+        "start": "2026-12",
+        "end": null
+      },
+      "status": "in-development",
+      "summary": "Multi-tenant SaaS for car-rental agencies: fleet, reservations, inspections, contracts, payments and subscriptions.",
+      "role": "Sole developer",
+      "contributions": [
+        "Domain model with explicit state machines for reservations, subscriptions and damage cases",
+        "Tenant-scoped API with role-based access and an owner-managed team",
+        "Append-only financial ledger fed by reservation payments",
+        "Printable rental contracts in French and Arabic; insurance and inspection expiry reminders",
+        "Agency front end in French and Arabic (RTL), plus a separate platform-operator dashboard"
+      ],
+      "stack": [
+        "C#",
+        "ASP.NET Core 10",
+        "Entity Framework Core",
+        "PostgreSQL",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "TanStack Query",
+        "Docker"
+      ],
+      "links": [],
+      "confidential": false,
+      "slug": "locaplus",
+      "visual": "locaplus",
+      "headline": "Car-rental management, from reservation to returned keys",
+      "metaTitle": "LocaPlus case study",
+      "metaDescription": "LocaPlus is a multi-tenant car-rental management product by Abdelfetah Safiddine, built with ASP.NET Core, PostgreSQL and Next.js in French and Arabic.",
+      "caseStudy": {
+        "problem": [
+          "A small rental agency runs its day on a few questions: which cars come back today, which ones leave, who still owes money, and whose insurance is about to expire.",
+          "LocaPlus puts those answers on the first screen and keeps reservations, inspections, contracts and payments in one place."
+        ],
+        "decisions": [
+          {
+            "title": "Reservations follow fixed steps",
+            "body": "The reservation object owns its own rules. A car cannot be handed over before the booking is confirmed, and a late fee cannot be added unless the car really came back late."
+          },
+          {
+            "title": "Agencies are separated in the data layer",
+            "body": "Database queries are filtered by the current agency in one place, instead of relying on each endpoint to remember."
+          },
+          {
+            "title": "Money is recorded, not edited",
+            "body": "Payments write entries to a ledger that is only added to. Amounts are stored as whole centimes to avoid rounding errors."
+          },
+          {
+            "title": "Designed around the number plate",
+            "body": "Staff recognise a car by its plate, so the plate is the main label in lists, alerts and search."
+          }
+        ],
+        "result": [
+          "The main workflow works end to end: fleet, customers, reservations, inspections, printable contracts in French and Arabic, payments, team roles and expiry reminders."
+        ],
+        "limits": [
+          "LocaPlus is in development and has no paying customers yet. Automated tests cover the domain rules; API coverage is still thin. Screenshots show demo data."
+        ]
+      }
+    },
+    {
+      "id": "jarvis",
+      "title": "Jarvis",
+      "tier": "flagship",
+      "kind": "personal",
+      "period": {
+        "start": "2026-10",
+        "end": "2026-12"
+      },
+      "status": "pre-alpha",
+      "summary": "Local-first Windows desktop assistant that uses tools, automates the browser and talks, with approval gates on sensitive actions.",
+      "role": "Sole developer",
+      "contributions": [
+        "Tool-calling agent with HMAC-bound approvals, sandboxed windows and filesystem boundaries",
+        "Browser automation over the Chrome DevTools Protocol, with a companion Chrome extension",
+        "Multi-provider model gateway with failover and rate-limit cooldown; API keys encrypted with Windows DPAPI",
+        "Voice pipeline: streaming speech-to-text, voice-activity detection, barge-in and pluggable text-to-speech",
+        "Nine architecture decision records and a security audit with tracked remediation"
+      ],
+      "stack": [
+        "Electron",
+        "TypeScript",
+        "React",
+        "Three.js",
+        "SQLite",
+        "Chrome DevTools Protocol",
+        "ONNX Runtime",
+        "Vitest"
+      ],
+      "links": [],
+      "confidential": false,
+      "slug": "jarvis",
+      "visual": "jarvis",
+      "headline": "A desktop assistant that asks before it acts",
+      "metaTitle": "Jarvis case study",
+      "metaDescription": "Jarvis is a local-first Windows assistant by Abdelfetah Safiddine: tool calling, browser automation and voice, with approvals bound to the exact action.",
+      "caseStudy": {
+        "problem": [
+          "An assistant that can run commands, edit files and control a browser is useful and risky for the same reason. A wrong or manipulated instruction can do real damage.",
+          "I wanted one that could do practical work on my own PC while I kept the final say on anything sensitive."
+        ],
+        "decisions": [
+          {
+            "title": "An approval covers one exact action",
+            "body": "Each approval is signed for a specific action and its arguments. If the model changes the file path or adds a flag, the approval is no longer valid. It also expires and works only once."
+          },
+          {
+            "title": "Models are replaceable",
+            "body": "The assistant talks to models through one gateway. When a provider fails or hits its limit, the next one takes over."
+          },
+          {
+            "title": "Secrets stay out of the interface",
+            "body": "API keys are encrypted with the Windows user account and never sent to the window that displays the chat."
+          },
+          {
+            "title": "Decisions are written down",
+            "body": "Nine decision records explain choices such as the security model, the voice pipeline and what the assistant may do alone."
+          }
+        ],
+        "result": [
+          "It can browse, work with files, create PDFs, manage development servers and hold a voice conversation. I audited its security, then fixed the main findings and added regression tests for them."
+        ],
+        "limits": [
+          "Jarvis is a personal pre-alpha project for Windows. Part of the automated test suite currently fails and needs repair before a release."
+        ]
+      }
+    },
+    {
+      "id": "saha-mind",
+      "title": "Saha Mind",
+      "tier": "flagship",
+      "kind": "research",
+      "period": {
+        "start": "2024",
+        "end": "2025"
+      },
+      "status": "research-prototype",
+      "summary": "Master's dissertation: a psychological-assessment prototype coordinating four language models, with a patient app and a clinician dashboard.",
+      "role": "Co-author with Said Seghir Akram, supervised by Dr. Rahim Messaoud",
+      "contributions": [
+        "LoRA fine-tuning of LLaMA 3.2 Instruct and a FAISS retrieval pipeline",
+        "Comparison against three baselines on 1,000 test pairs: 0.811 cosine similarity for the proposed system, 0.636 for the base model",
+        "React Native patient app"
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PyTorch",
+        "LoRA",
+        "LangChain",
+        "FAISS",
+        "DistilBERT",
+        "React Native",
+        "Next.js",
+        "Supabase"
+      ],
+      "links": [
+        {
+          "label": "Mobile app source",
+          "url": "https://github.com/S-fetah/Saha_Mind_Mobile"
+        }
+      ],
+      "disclaimer": "Research prototype. Not deployed for patient care and not a substitute for a licensed professional.",
+      "confidential": false,
+      "slug": "saha-mind",
+      "visual": "saha",
+      "headline": "Four language models working on one psychological assessment",
+      "metaTitle": "Saha Mind case study",
+      "metaDescription": "Saha Mind is a Master's dissertation co-authored by Abdelfetah Safiddine: a four-model assessment prototype evaluated on 1,000 test pairs.",
+      "caseStudy": {
+        "problem": [
+          "Psychologists spend much of their time on notes, and patients have little support between sessions. Our dissertation asked whether several small, specialised models could help with both without replacing the clinician."
+        ],
+        "decisions": [
+          {
+            "title": "One model per task",
+            "body": "T5 cleans up the message, a fine-tuned LLaMA 3.2 answers, DistilBERT follows the mood, and a quantized Mistral 7B drafts the report. Each can be tested and replaced separately."
+          },
+          {
+            "title": "Fine-tuning within student hardware limits",
+            "body": "LoRA trains a small set of added weights, which made it possible to adapt LLaMA on rented notebook GPUs."
+          },
+          {
+            "title": "Answers grounded in reference text",
+            "body": "The assistant retrieves relevant passages with FAISS before it answers."
+          },
+          {
+            "title": "Patients and clinicians see different things",
+            "body": "The patient summary leaves out diagnostic codes. The detailed draft goes only to the clinician for review."
+          }
+        ],
+        "result": [
+          "On 1,000 test pairs, the fine-tuned model with retrieval scored higher than three baselines on all three similarity measures. We also built a patient app and a clinician dashboard to show the full workflow."
+        ],
+        "limits": [
+          "Similarity to a reference answer is not proof of clinical quality. This was a research prototype, was never used with patients, and is not a substitute for a licensed professional."
+        ]
+      },
+      "evaluation": {
+        "caption": "Cosine similarity to reference answers, 1,000 test pairs. Higher is better.",
+        "rows": [
+          {
+            "label": "Saha Mind (LLaMA 3.2, LoRA and retrieval)",
+            "value": 0.811,
+            "own": true
+          },
+          {
+            "label": "phi-2 with retrieval",
+            "value": 0.7
+          },
+          {
+            "label": "LLaMA 3.2 base",
+            "value": 0.636
+          },
+          {
+            "label": "GPT-2 Large",
+            "value": 0.486
+          }
+        ]
+      }
+    },
+    {
+      "id": "makseb-travel",
+      "title": "Makseb Travel",
+      "tier": "selected",
+      "kind": "product",
+      "period": {
+        "start": "2026-01",
+        "end": "2026-08"
+      },
+      "status": "in-development",
+      "summary": "Backend that lets travel agencies run a templated website with plan-based limits and their own bookings.",
+      "role": "Backend developer",
+      "contributions": [
+        "Agency-scoped sections and bookings with staff roles and sessions",
+        "Subscription plans that limit offers, template switches and section reordering",
+        "Redis caching with ETag support for public website content"
+      ],
+      "stack": [
+        "NestJS",
+        "TypeScript",
+        "Prisma",
+        "PostgreSQL",
+        "Redis",
+        "Vercel"
+      ],
+      "links": [],
+      "confidential": false
+    },
+    {
+      "id": "algeria-doctors",
+      "title": "AlgeriaDoctors",
+      "tier": "selected",
+      "kind": "product",
+      "period": {
+        "start": "2026-08",
+        "end": "2026-12"
+      },
+      "status": "live-demo",
+      "summary": "Doctor directory for Algeria with search by specialty and wilaya, reviews and a verification workflow.",
+      "role": "Backend developer; front end started from an AI-generated base, then integrated with the API",
+      "contributions": [
+        "NestJS API: patient and doctor accounts, stored refresh tokens, search, reviews, statistics and admin review of applications",
+        "Integration of the front end with the live API"
+      ],
+      "stack": [
+        "NestJS",
+        "Prisma",
+        "MongoDB",
+        "TanStack Start",
+        "React",
+        "Vitest"
+      ],
+      "links": [
+        {
+          "label": "Live demo",
+          "url": "https://algeria-doctors.vercel.app"
+        }
+      ],
+      "confidential": false,
+      "image": "doctors",
+      "imageAlt": "AlgeriaDoctors home page with a doctor search field"
+    },
+    {
+      "id": "easypharm-website",
+      "title": "EasyPharm DZ website",
+      "tier": "selected",
+      "kind": "client",
+      "period": {
+        "start": "2026-10",
+        "end": "2026-10"
+      },
+      "status": "live",
+      "summary": "Official marketing website for an Algerian pharmacy-management software product. The pharmacy software itself is not my work.",
+      "role": "Website developer; final layout based on an AI-generated prototype",
+      "contributions": [
+        "Product pages, screenshot gallery, pricing and quote-request flow with email delivery",
+        "Structured data, sitemap and metadata for search"
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Vercel"
+      ],
+      "links": [
+        {
+          "label": "Live site",
+          "url": "https://easypharm-dz.com"
+        }
+      ],
+      "confidential": false,
+      "image": "easypharm",
+      "imageAlt": "EasyPharm DZ home page presenting the pharmacy software"
+    },
+    {
+      "id": "dz-autoimport",
+      "title": "DZ-AutoImport",
+      "tier": "selected",
+      "kind": "product",
+      "period": {
+        "start": "2026-10",
+        "end": "2026-12"
+      },
+      "status": "live-demo",
+      "summary": "Trilingual showroom for imported vehicles with a catalogue, image turntables, a customs simulator and an admin area.",
+      "role": "Sole developer",
+      "contributions": [
+        "French, Arabic (RTL) and English interface",
+        "Frame-based 360-degree vehicle viewer and motion system",
+        "Admin catalogue management with signed-cookie access and a Redis-backed store"
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Three.js",
+        "GSAP",
+        "Upstash Redis",
+        "Tailwind CSS"
+      ],
+      "links": [
+        {
+          "label": "Live demo",
+          "url": "https://dz-autoimport.vercel.app"
+        }
+      ],
+      "confidential": false,
+      "image": "dzAutoimport",
+      "imageAlt": "DZ-AutoImport home page with a featured vehicle"
+    },
+    {
+      "id": "foodie-backend",
+      "title": "Foodie API",
+      "tier": "selected",
+      "kind": "product",
+      "period": {
+        "start": "2026-12",
+        "end": null
+      },
+      "status": "in-development",
+      "summary": "API for a home-cooked food marketplace connecting cooks and customers.",
+      "role": "Sole backend developer",
+      "contributions": [
+        "21-model PostgreSQL schema covering cooks, dishes, carts, orders and reviews",
+        "Refresh-token rotation with reuse detection, Argon2id passwords and role guards",
+        "Swagger documentation, health and readiness probes"
+      ],
+      "stack": [
+        "NestJS",
+        "TypeScript",
+        "Prisma",
+        "PostgreSQL (Neon)",
+        "Cloudinary"
+      ],
+      "links": [],
+      "confidential": false
+    },
+    {
+      "id": "fmd-store",
+      "title": "FMD Store",
+      "tier": "compact",
+      "kind": "product",
+      "period": {
+        "start": "2026-09",
+        "end": "2026-09"
+      },
+      "status": "live",
+      "summary": "Cash-on-delivery storefront in Algerian Darija, French and English, with carrier pickup-point selection and WhatsApp ordering.",
+      "role": "Developer; started from an AI-generated base",
+      "contributions": [],
+      "stack": [
+        "TanStack Start",
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "links": [
+        {
+          "label": "Live store",
+          "url": "https://fmd-store.vercel.app"
+        }
+      ],
+      "confidential": false
+    },
+    {
+      "id": "medi-care",
+      "title": "Medi-Care API",
+      "tier": "compact",
+      "kind": "academic-support",
+      "period": {
+        "start": "2026-05",
+        "end": "2026-05"
+      },
+      "status": "completed",
+      "summary": "Appointment API for patients, doctors and administrators, with a mobile client and a doctor dashboard.",
+      "role": "Backend developer",
+      "contributions": [],
+      "stack": [
+        "Fastify",
+        "Firebase Auth",
+        "Firestore",
+        "Cloudinary",
+        "Zod"
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/S-fetah/medi-care"
+        }
+      ],
+      "confidential": false
+    },
+    {
+      "id": "restaurant-sites",
+      "title": "Chou Eats and Sushi Mood",
+      "tier": "compact",
+      "kind": "concept",
+      "period": {
+        "start": "2026-08",
+        "end": "2026-09"
+      },
+      "status": "built",
+      "summary": "Two restaurant concept sites with menus and WhatsApp ordering.",
+      "role": "Sole developer",
+      "contributions": [],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Motion"
+      ],
+      "links": [],
+      "confidential": false
+    },
+    {
+      "id": "coffee-app",
+      "title": "Coffee App",
+      "tier": "compact",
+      "kind": "learning",
+      "period": {
+        "start": "2025-09",
+        "end": "2026-11"
+      },
+      "status": "in-development",
+      "summary": "Bare React Native ordering app with Redux Toolkit and location lookup.",
+      "role": "Sole developer",
+      "contributions": [],
+      "stack": [
+        "React Native",
+        "TypeScript",
+        "Redux Toolkit"
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/S-fetah/Coffee-app"
+        }
+      ],
+      "confidential": false
+    },
+    {
+      "id": "world-clock",
+      "title": "World Clock",
+      "tier": "compact",
+      "kind": "learning",
+      "period": {
+        "start": "2026-12",
+        "end": "2026-12"
+      },
+      "status": "completed",
+      "summary": "Time-zone explorer with unit and Playwright end-to-end tests.",
+      "role": "Sole developer",
+      "contributions": [],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Jest",
+        "Playwright"
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/S-fetah/world-clock"
+        }
+      ],
+      "confidential": false
+    },
+    {
+      "id": "document-verification",
+      "title": "Document verification engine",
+      "tier": "excluded",
+      "kind": "learning",
+      "period": {
+        "start": "2026-12",
+        "end": null
+      },
+      "status": "baseline-only",
+      "summary": "Invoice field extraction with evidence links and arithmetic checks.",
+      "role": "Sole developer",
+      "contributions": [],
+      "stack": [
+        "Python"
+      ],
+      "links": [],
+      "exclusionReason": "Only a rule-based baseline on 18 sample invoices exists. Add once it is evaluated on held-out layouts.",
+      "confidential": false
+    }
+  ]
+}

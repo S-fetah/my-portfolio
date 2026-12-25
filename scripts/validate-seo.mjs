@@ -55,6 +55,8 @@ function validateFile(filePath, label) {
 
 validateFile('dist/index.html', 'HOME (dist/index.html)');
 validateFile('dist/work/fennec-booking/index.html', 'FENNEC CASE STUDY');
+validateFile('dist/work/locaplus/index.html', 'LOCAPLUS CASE STUDY');
+validateFile('dist/work/jarvis/index.html', 'JARVIS CASE STUDY');
 validateFile('dist/work/saha-mind/index.html', 'SAHA MIND CASE STUDY');
 validateFile('dist/404.html', '404 PAGE');
 
@@ -75,8 +77,8 @@ if (sitemap.includes('vercel.app')) {
   throw new Error('CRITICAL: sitemap.xml contains vercel.app reference!');
 }
 const locMatches = sitemap.match(/<loc>([^<]+)<\/loc>/g) || [];
-if (locMatches.length !== 3) {
-  throw new Error(`Expected exactly 3 URLs in sitemap, found ${locMatches.length}`);
+if (locMatches.length !== 5) {
+  throw new Error(`Expected exactly 5 URLs in sitemap, found ${locMatches.length}`);
 }
 for (const locTag of locMatches) {
   const url = locTag.replace(/<\/?loc>/g, '');

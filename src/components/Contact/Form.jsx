@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { AlertCircle, CheckCircle2, Send } from "lucide-react";
 import { PROFILE } from "../../data/content";
 import { isEmailConfigured, sendEmail } from "./email";
 import styles from "./Contact.module.css";
@@ -105,13 +104,12 @@ function Form() {
         role="status"
         aria-live="polite"
       >
-        <CheckCircle2 size={26} aria-hidden="true" />
         <h3>Message sent</h3>
         <p>
           Thanks for reaching out. I&apos;ll reply by email as soon as I can —
           usually within a couple of days.
         </p>
-        <button type="button" className={styles.resetButton} onClick={reset}>
+        <button type="button" className="button buttonQuiet" onClick={reset}>
           Send another message
         </button>
       </div>
@@ -188,7 +186,7 @@ function Form() {
           aria-describedby={
             errors.message ? "contact-message-error" : undefined
           }
-          placeholder="A role, a project, or a question — a sentence or two is enough."
+          placeholder="A role, a project or a question"
           required
         />
         {errors.message && (
@@ -225,7 +223,6 @@ function Form() {
           role="alert"
           tabIndex={-1}
         >
-          <AlertCircle size={18} aria-hidden="true" />
           <div>
             <p>The message could not be sent.</p>
             <p>
@@ -239,19 +236,13 @@ function Form() {
       <div className={styles.footer}>
         <button
           type="submit"
-          className={styles.submit}
+          className="button"
           disabled={status === "sending"}
         >
           {status === "sending" ? (
-            <>
-              <span className={styles.spinner} aria-hidden="true" />
-              Sending…
-            </>
+            "Sending…"
           ) : (
-            <>
-              Send message
-              <Send size={15} aria-hidden="true" />
-            </>
+            "Send message"
           )}
         </button>
         <p className={styles.privacy}>

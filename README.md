@@ -2,7 +2,7 @@
 
 Personal portfolio and technical case-study platform of **Abdelfetah Safiddine**, Backend Lead Developer and Full-Stack Engineer.
 
-Built with React 18, Vite 5, CSS Modules, and static site pre-rendering. Designed with an editorial aesthetic ("Warm Editorial Technology") focusing on backend system architecture, API orchestration, and AI research.
+Built with React 18, Vite 5, CSS Modules, and static site pre-rendering. One column line, one accent colour, light and dark themes.
 
 🌐 **Live URL**: [https://www.abdelfetah-safiddine.com](https://www.abdelfetah-safiddine.com)
 
@@ -10,11 +10,12 @@ Built with React 18, Vite 5, CSS Modules, and static site pre-rendering. Designe
 
 ## Key Features
 
-- **Editorial Typography & Visual Hierarchy**: Self-hosted variable typography (`Newsreader` serif, `Manrope` sans-serif, and `IBM Plex Mono`) paired with a warm paper canvas, near-black ink, and a warm copper accent.
+- **Design**: one self-hosted typeface (Schibsted Grotesk), neutral palette with a single green accent.
 - **Deep Technical Case Studies**: Shareable, crawlable routes for flagship projects:
-  - [`/work/fennec-booking`](https://www.abdelfetah-safiddine.com/work/fennec-booking): Production travel commerce backend (sanitized per NDA), API orchestration, booking workflows, and high-availability database architecture.
-  - [`/work/saha-mind`](https://www.abdelfetah-safiddine.com/work/saha-mind): Academic master's thesis on multi-agent LLM psychiatric triage with LoRA fine-tuning benchmarks and safety arbitration.
-- **Responsive Architecture**: Zero horizontal layout overflow across all screen sizes (360px to 1920px+). Responsive SVG system diagrams and auto-wrapping content grids.
+  - [`/work/fennec-booking`](https://www.abdelfetah-safiddine.com/work/fennec-booking): my role on a travel platform. Technical details are private to the company.
+  - [`/work/locaplus`](https://www.abdelfetah-safiddine.com/work/locaplus): car-rental management product.
+  - [`/work/jarvis`](https://www.abdelfetah-safiddine.com/work/jarvis): local-first desktop assistant.
+  - [`/work/saha-mind`](https://www.abdelfetah-safiddine.com/work/saha-mind): Master's dissertation, a four-model assessment prototype.
 - **Optimized Asset Pipeline**: 85%+ reduction in asset transfer weight through responsive dual-resolution AVIF and WebP images with intrinsic aspect ratios to prevent layout shift.
 - **Accessibility & Standards**: Full keyboard navigation support, high-contrast `:focus-visible` rings, top-level skip link, accessible dialog focus trapping, and strict compliance with `prefers-reduced-motion`.
 - **Search & Social Optimization**: Dynamic Open Graph images, Twitter card metadata, canonical link tags, automated XML sitemap generation, and JSON-LD structured data (`Person`, `WebSite`, `TechArticle`).

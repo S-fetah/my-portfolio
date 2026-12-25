@@ -1,12 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
-import {
-  LazyMotion,
-  MotionConfig,
-  domAnimation,
-  m,
-  useReducedMotion,
-} from "framer-motion";
 import Nav from "./components/Nav/Nav";
 import Footer from "./components/Footer/Footer";
 import HomePage from "./pages/HomePage";
@@ -43,7 +36,6 @@ RouteAnnouncer.propTypes = {
 function RouteFallback() {
   return (
     <div className={styles.fallback} role="status" aria-live="polite">
-      <span className={styles.fallbackLine} aria-hidden="true" />
       Loading case study…
     </div>
   );
@@ -51,7 +43,6 @@ function RouteFallback() {
 
 function App() {
   const { pathname } = useRouter();
-  const reduceMotion = useReducedMotion();
   const route = resolveRoute(pathname);
   const pageKey =
     route.type === "caseStudy" ? route.project.route : pathname;
@@ -63,42 +54,35 @@ function App() {
         : "Page not found";
 
   return (
-    <LazyMotion features={domAnimation} strict>
-      <MotionConfig reducedMotion="user">
-        <a
-          href="#main"
-          className="skipLink"
-          onClick={(event) => {
-            event.preventDefault();
-            document.getElementById("main")?.focus();
-          }}
-        >
-          Skip to content
-        </a>
+    <>
+      <a
+        href="#main"
+        className="skipLink"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
+      >
+        Skip to content
+      </a>
 
-        <Nav />
+      <Nav />
 
-        <main id="main" tabIndex={-1}>
-          <m.div
-            key={pageKey}
-            initial={reduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {route.type === "home" && <HomePage />}
-            {route.type === "caseStudy" && (
-              <Suspense fallback={<RouteFallback />}>
-                <CaseStudyPage project={route.project} />
-              </Suspense>
-            )}
-            {route.type === "notFound" && <NotFound />}
-          </m.div>
-        </main>
+      <main id="main" tabIndex={-1}>
+        <div key={pageKey} className={styles.page}>
+          {route.type === "home" && <HomePage />}
+          {route.type === "caseStudy" && (
+            <Suspense fallback={<RouteFallback />}>
+              <CaseStudyPage project={route.project} />
+            </Suspense>
+          )}
+          {route.type === "notFound" && <NotFound />}
+        </div>
+      </main>
 
-        <Footer />
-        <RouteAnnouncer message={announcement} />
-      </MotionConfig>
-    </LazyMotion>
+      <Footer />
+      <RouteAnnouncer message={announcement} />
+    </>
   );
 }
 

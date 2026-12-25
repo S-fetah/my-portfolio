@@ -1,6 +1,10 @@
 https://abdelfetah-safiddine.com/*   https://www.abdelfetah-safiddine.com/:splat  301!
 /work/fennec-booking                 /work/fennec-booking/index.html              200
 /work/fennec-booking/                /work/fennec-booking/index.html              200
+/work/locaplus                       /work/locaplus/index.html                    200
+/work/locaplus/                      /work/locaplus/index.html                    200
+/work/jarvis                         /work/jarvis/index.html                      200
+/work/jarvis/                        /work/jarvis/index.html                      200
 /work/saha-mind                      /work/saha-mind/index.html                   200
 /work/saha-mind/                     /work/saha-mind/index.html                   200
 /*                                   /404.html                                    404

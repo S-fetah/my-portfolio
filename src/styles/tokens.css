@@ -1,145 +1,68 @@
-/* ==========================================================================
-   Design tokens — "Premium Editorial Engineering"
-   Warm paper, near-black ink, one copper accent, editorial serif display.
-   Light is the default; [data-theme="dark"] is a designed counterpart.
-   ========================================================================== */
-
+/* One ink, one accent. Screenshots are the only other source of colour. */
 :root {
   color-scheme: light;
 
-  /* Typography ---------------------------------------------------------- */
-  --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype",
-    Palatino, Georgia, serif;
-  --font-sans: "Manrope", "Avenir Next", "Segoe UI", system-ui,
-    -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
-    monospace;
+  --font-sans: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
 
-  --text-2xs: 0.6875rem;
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: clamp(0.975rem, 0.94rem + 0.16vw, 1.0625rem);
-  --text-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-  --text-xl: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
-  --text-2xl: clamp(1.5rem, 1.3rem + 0.8vw, 2.125rem);
-  --text-3xl: clamp(1.85rem, 1.5rem + 1.5vw, 3rem);
-  --text-display: clamp(2.5rem, 1.8rem + 3.2vw, 4.75rem);
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-xl: clamp(1.375rem, 1.3rem + 0.35vw, 1.625rem);
+  --text-display: clamp(2.25rem, 1.5rem + 3vw, 4.125rem);
 
-  --leading-display: 0.9;
-  --leading-tight: 1.08;
-  --leading-snug: 1.3;
-  --leading-normal: 1.65;
-
-  --tracking-display: -0.045em;
-  --tracking-heading: -0.025em;
-  --tracking-mono: 0.09em;
-
-  /* Spacing — 4px base -------------------------------------------------- */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 20px;
   --space-6: 24px;
-  --space-7: 28px;
   --space-8: 32px;
-  --space-10: 40px;
   --space-12: 48px;
-  --space-14: 56px;
-  --space-16: 64px;
-  --space-18: 72px;
-  --space-20: 80px;
-  --space-24: 96px;
-  --space-28: 112px;
-  --space-32: 128px;
+  --space-section: clamp(72px, 9vw, 128px);
 
-  /* Layout -------------------------------------------------------------- */
-  --max-width: 1240px;
+  --max-width: 1280px;
   --gutter: clamp(20px, 4.5vw, 64px);
-  --nav-height: 76px;
-  --measure: 66ch;
-  --measure-narrow: 52ch;
+  --column-gap: clamp(24px, 3.5vw, 48px);
+  --nav-height: 72px;
+  --measure: 62ch;
 
-  /* Radii — deliberately restrained ------------------------------------ */
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 14px;
-  --radius-profile: 14px;
-  --radius-pill: 999px;
+  --radius-sm: 8px;
+  --radius-frame: 12px;
 
-  /* Motion -------------------------------------------------------------- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --duration-fast: 160ms;
-  --duration-base: 260ms;
-  --duration-slow: 560ms;
-  --transition-fast: var(--duration-fast) var(--ease-out);
-  --transition-base: var(--duration-base) var(--ease-out);
+  --transition-fast: 160ms var(--ease-out);
 
-  /* Light palette — Precision Blueprint & Editorial Slate ---------------- */
-  --bg: #f6f8fa;
-  --surface: #ffffff;
-  --surface-2: #edf2f7;
-  --surface-3: #e2e8f0;
-  --text: #0d1117;
-  --text-secondary: #484f58;
-  --text-muted: #6e7681;
-  --border: #d0d7de;
-  --border-strong: #8c959f;
-  --accent: #0969da;
-  --accent-hover: #0550ae;
-  --accent-fill: #0969da;
-  --accent-fill-hover: #0550ae;
+  --bg: #ffffff;
+  --surface: #f3f4f6;
+  --text: #15181e;
+  --text-secondary: #474d58;
+  --text-muted: #636a76;
+  --border: #dfe2e6;
+  --border-strong: #878e9a;
+  --accent: #0b6b4f;
+  --accent-hover: #08523c;
   --accent-on: #ffffff;
-  --accent-soft: rgba(9, 105, 218, 0.08);
-  --accent-line: rgba(9, 105, 218, 0.22);
-  --success: #1a7f37;
-  --success-soft: rgba(26, 127, 55, 0.09);
-  --success-border: rgba(26, 127, 55, 0.28);
-  --warning: #9a6700;
-  --warning-soft: rgba(154, 103, 0, 0.09);
-  --warning-border: rgba(154, 103, 0, 0.28);
-  --danger: #cf222e;
-  --danger-soft: rgba(207, 34, 46, 0.08);
-  --danger-border: rgba(207, 34, 46, 0.26);
-  --nav-bg: rgba(246, 248, 250, 0.88);
-  --overlay: rgba(13, 17, 23, 0.52);
-  --selection: #ddf4ff;
-  --shadow-soft: 0 16px 48px -24px rgba(13, 17, 23, 0.08);
+  --accent-soft: rgba(11, 107, 79, 0.14);
+  --success: #0b6b4f;
+  --danger: #b3261e;
+  --selection: #bfe8d9;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  /* Dark palette — Midnight Terminal & Electric Azure -------------------- */
-  --bg: #0d1117;
-  --surface: #161b22;
-  --surface-2: #21262d;
-  --surface-3: #30363d;
-  --text: #f0f6fc;
-  --text-secondary: #8b949e;
-  --text-muted: #6e7681;
-  --border: #30363d;
-  --border-strong: #484f58;
-  --accent: #2f81f7;
-  --accent-hover: #58a6ff;
-  --accent-fill: #2f81f7;
-  --accent-fill-hover: #58a6ff;
-  --accent-on: #0d1117;
-  --accent-soft: rgba(47, 129, 247, 0.12);
-  --accent-line: rgba(47, 129, 247, 0.28);
-  --success: #3fb950;
-  --success-soft: rgba(63, 185, 80, 0.12);
-  --success-border: rgba(63, 185, 80, 0.3);
-  --warning: #d29922;
-  --warning-soft: rgba(210, 153, 34, 0.12);
-  --warning-border: rgba(210, 153, 34, 0.3);
-  --danger: #f85149;
-  --danger-soft: rgba(248, 81, 73, 0.12);
-  --danger-border: rgba(248, 81, 73, 0.3);
-  --nav-bg: rgba(13, 17, 23, 0.88);
-  --overlay: rgba(0, 0, 0, 0.75);
-  --selection: #1f3a60;
-  --shadow-soft: 0 16px 48px -24px rgba(0, 0, 0, 0.6);
+  --bg: #17191d;
+  --surface: #212429;
+  --text: #f1f2f4;
+  --text-secondary: #bfc4cc;
+  --text-muted: #9aa1ac;
+  --border: #33373e;
+  --border-strong: #767d89;
+  --accent: #6ad7ae;
+  --accent-hover: #8fe5c4;
+  --accent-on: #0c1a16;
+  --accent-soft: rgba(106, 215, 174, 0.2);
+  --success: #6ad7ae;
+  --danger: #ff9a92;
+  --selection: #24584a;
 }
